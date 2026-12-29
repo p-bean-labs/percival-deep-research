@@ -4,8 +4,7 @@
 
 O instalador baixa a imagem do Deep Research e registra a integração como
 **Aguardando configuração** até o cliente configurar a inferência. A busca segue o perfil homologado.
-O mesmo digest oficial atende ao instalador e ao catálogo curado. A interface
-`stdio` é o perfil inicial para esses dois consumidores.
+O instalador usa o digest da imagem oficial com o perfil inicial `stdio`.
 [Plano 18 do Percival](../../../nanobot/docs/plans/18-2026-12-28-percival-runtime-mcps-incluidos.md) ·
 [Plano 20 do Percival](../../../nanobot/docs/plans/20-2026-12-28-percival-skill-configuracao-mcps.md) ·
 [Estratégia PBLabs](../../../positronic-bean-IaC/docs/PBLabs_MCP_Distribution_Services_Strategy_v2.0.md)
@@ -15,8 +14,7 @@ O mesmo digest oficial atende ao instalador e ao catálogo curado. A interface
 Concluir o perfil, publicar a imagem autorizada, homologar o pull por digest em
 uma receita Docker independente e entregar a ficha e os metadados candidatos
 à fase 1 do Plano 18. A etapa 3.2 é a entrega de origem. A integração pelo
-gestor e pelo instalador usa a imagem já entregue. A qualificação e promoção da
-loja, na etapa 3.3, seguem os Planos 3 e 4 da IaC e uma decisão separada de Bill.
+gestor e pelo instalador usa a imagem já entregue. A qualificação e a promoção na loja ficam para o médio prazo, nos Planos 3 e 4 da IaC.
 
 ## Ponto de partida
 
@@ -115,15 +113,15 @@ regras de proteção de `main`.
   posterior, registrar **publicada, homologação pendente** e recuperar
   somente a evidência ou verificação afetada, sem novo push.
 
-## Metadados reutilizados pelo instalador e pela futura loja
+## Metadados e ficha para a integração no Percival
 
 - [ ] **3.1 · Fechar os metadados de distribuição.** Reusar as entradas no
   `pblabs-mcp-index`, o schema externo de `server.json` pinado em
   `2025-12-11` e a extensão operacional `pblabs.app.yaml` 0.2. Conferir
-  identidade MCP e de catálogo, publisher, licença, versão, transporte `stdio`,
+  identidade MCP e ID estável do app, publisher, licença, versão, transporte `stdio`,
   pacote `oci` com referência por digest, plataforma e parâmetros do perfil.
   Manter os candidatos em `manifest-approved`, sem `approved_release`
-  e fora de `catalog.yaml` até a autorização de promoção.
+  e fora de `catalog.yaml` neste ciclo.
   Na ficha, documentar efeitos das tools, mounts, rede, segredos por
   referência, atualização e restauração. Registrar somente compatibilidade exercitada.
 - [ ] **3.2 · Entregar a ficha de release ao Percival.** Registrar ID estável,
@@ -131,14 +129,7 @@ regras de proteção de `main`.
   etapa 2. Entregar à fase 1 do Plano 18 antes da refatoração do runtime e
   manter a referência para o Plano 19. O bundle atestado por `positronic-apps`
   fixa o digest do Docker Hub diretamente.
-- [ ] **3.3 · Qualificar e promover a entrada na loja.** Após a entrega de
-  origem, provar a aquisição e a instalação pelo gestor com snapshot isolado
-  e pinado, conforme os Planos 3 e 4 da IaC. Reusar as provas de runtime que
-  se aplicarem ao mesmo digest e perfil. Mediante autorização específica
-  de Bill, a promoção registra a versão
-  homologada em `review.status: approved` e `approved_release`, atualiza
-  `catalog.yaml` e valida `catalog.py --check`, os hashes e a suíte do índice.
-  Docker MCP Catalog e GitHub Pages são canais opcionais.
+
   [Contrato do app](../../../positronic-bean-IaC/docs/mcp-app-contract.md) ·
   [Índice PBLabs](../../../pblabs-mcp-index/README.md) ·
   [Distribuição do bundle](../../../positronic-apps/README.md) ·
@@ -154,7 +145,7 @@ regras de proteção de `main`.
   provedor, então publica suas ferramentas após o teste. Provar desativação
   e reativação sem perder os relatórios persistidos. Ensaiar a troca de
   versão com relatório sintético e documentar a política de retorno.
-- [ ] **Metadados e loja.** Reconciliar o manifesto do índice com arquivos, volumes e perfil
+- [ ] **Metadados.** Reconciliar o manifesto do índice com arquivos, volumes e perfil
   efetivamente suportados. Criar a entrada externa `server.json` para
   `pblabs.percival-deep-research` com o digest homologado, preservando
   o fluxo independente do Toolkit. Reavaliar achados e VEX da candidata
