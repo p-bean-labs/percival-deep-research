@@ -312,6 +312,18 @@ publicação e verificação reais, quando os bloqueios forem resolvidos.
   quatro destinos: o alvo público e vazio (aprovado), tag já existente
   (recusado), tag ausente em repositório público (aprovado) e repositório
   inexistente (recusado).
+  O procedimento de administração do Hub ficou registrado em
+  `percival-agentmail-mcp/docs/operations/docker-hub-administration.md`: a
+  credencial do host administra o Hub por `POST /v2/users/login` com o PAT
+  como senha, seguido de `Bearer <JWT>` nas escritas. Usar o PAT como
+  `bearer` faz a API recusar com uma mensagem que parece indicar falta de
+  escopo, e leva ao diagnóstico errado de que a credencial não administra o
+  Hub. O mesmo registro documenta a semântica do registry que o guard usa e
+  a política de imutabilidade do namespace `pbeanlabs`, verificada em
+  2026-12-30: `percival-agentmail-mcp`, `percival-khan-calendar`,
+  `percival-notes-mcp` e `percival-deep-research` com a regra `.*` e a
+  proteção habilitadas; `pbeanlabs/percival` permanece fora do escopo, com
+  a proteção desligada.
 - [x] Criar `pbeanlabs/percival-deep-research` como **público** e habilitar
   `immutable_tags_settings` com a regra `.*`, no mesmo padrão de
   `pbeanlabs/percival-khan-calendar`. Em 2026-12-30, o repositório foi criado
