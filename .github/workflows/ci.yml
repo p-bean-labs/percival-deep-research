@@ -205,13 +205,42 @@ jobs:
           ignore-unfixed: true
           exit-code: "0"
       - name: Publish scan result
+        # `--output` is a path inside the container. Without a host mount
+        # the report disappears with `--rm`, and the checker then fails
+        # before it can see the scan. Job logs require admin access.
         run: |
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+          set +e
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            -v "$PWD:/work" \
+            -w /work \
             aquasec/trivy:0.76.1 image --scanners vuln \
-            --format json --output trivy.json percival-deep-research:ci
-          python3 scripts/check_trivy_findings.py \
-            --report trivy.json \
-            --known docs/security/vex-2026-10-28.json
+            --format json --output /work/trivy.json \
+            percival-deep-research:ci > trivy-run.txt 2>&1
+          status=$?
+          cat trivy-run.txt
+          if [ "$status" -eq 0 ]; then
+            python3 scripts/check_trivy_findings.py \
+              --report trivy.json \
+              --known docs/security/vex-2026-10-28.json > check-out.txt 2>&1
+            status=$?
+            cat check-out.txt
+          fi
+          if [ "$status" -ne 0 ]; then
+            {
+              echo "trivy:"
+              tail -n 15 trivy-run.txt
+              if [ -f check-out.txt ]; then
+                echo "check:"
+                cat check-out.txt
+              fi
+            } > scan-ann.txt
+            while IFS= read -r line; do
+              [ -z "$line" ] && continue
+              printf '::error::%s\n' "${line//%/%25}"
+            done < scan-ann.txt
+            exit "$status"
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: docker-evidence-deep-research-${{ github.sha }}

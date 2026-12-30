@@ -168,3 +168,11 @@ def test_reproducible_build_script_loads_a_single_image():
     assert "docker image rm" in script
     assert "check_reproducible_build.sh" in ci
     assert "docker buildx prune -af" in ci
+
+
+def test_publish_scan_writes_the_report_on_the_host():
+    ci = (PROJECT_ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+
+    assert '-v "$PWD:/work"' in ci
+    assert "--output /work/trivy.json" in ci
+    assert "--output trivy.json percival-deep-research:ci" not in ci

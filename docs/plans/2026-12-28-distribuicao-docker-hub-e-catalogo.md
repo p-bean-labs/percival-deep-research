@@ -278,7 +278,10 @@ publicação e verificação reais, quando os bloqueios forem resolvidos.
   para dois builds limpos completos, e a anotação não trouxe a causa.
   O helper agora usa `docker buildx build --load` (o builder de
   `setup-buildx-action` não publica a tag sem isso) e a CI descarta o
-  cache do builder antes da comparação. Não marcar este item sem o
+  cache do builder antes da comparação. O run `52797545955` de
+  `8e31bab` passou esse passo; falhou em `Publish scan result` porque
+  `--output trivy.json` gravava o relatório dentro do container e
+  `--rm` o descartava antes do checker. Não marcar este item sem o
   run verde do SHA enviado.
 
 ### 2.2 · Preparar o registry e os secrets
