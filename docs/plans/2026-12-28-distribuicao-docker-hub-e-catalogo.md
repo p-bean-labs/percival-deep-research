@@ -1,152 +1,222 @@
-# Deep Research — Preparar segredos por arquivo e a imagem oficial
+# Deep Research — Qualificar a imagem oficial e integrar ao Percival
 
-**Data** 2026-12-28 · **Revisão** 2026-12-29 · **Estado** planejado · **Primeiro alvo** Linux x86-64
+**Data** 2026-12-28 · **Revisão** 2026-12-30 · **Estado** planejado · **Primeiro alvo** `linux/amd64`
 
-O instalador baixa a imagem do Deep Research e registra a integração como
-**Aguardando configuração** até o cliente configurar a inferência. A busca segue o perfil homologado.
-O instalador usa o digest da imagem oficial com o perfil inicial `stdio`.
-[Plano 18 do Percival](../../../nanobot/docs/plans/18-2026-12-28-percival-runtime-mcps-incluidos.md) ·
-[Plano 20 do Percival](../../../nanobot/docs/plans/20-2026-12-28-percival-skill-configuracao-mcps.md) ·
-[Estratégia PBLabs](../../../positronic-bean-IaC/docs/PBLabs_MCP_Distribution_Services_Strategy_v2.0.md)
+A entrega de origem é uma imagem oficial no Docker Hub, homologada por
+digest, com ficha e metadados candidatos para a fase 1 do Plano 18.
+O gestor registra o app como **Aguardando configuração** até validar a
+inferência. O Plano 18 qualifica o runtime gerenciado, o Plano 19 incorpora
+o pin ao bundle atestado do instalador e o Plano 20 entrega a configuração
+autenticada. A qualificação e a promoção na loja seguem os Planos 03 e 04
+da IaC. Docker MCP Catalog, claim no MCP Registry oficial e `linux/arm64`
+ficam para outro ciclo.
 
-## Ordem de entrega
-
-Concluir o perfil, publicar a imagem autorizada, homologar o pull por digest em
-uma receita Docker independente e entregar a ficha e os metadados candidatos
-à fase 1 do Plano 18. A etapa 3.2 é a entrega de origem. A integração pelo
-gestor e pelo instalador usa a imagem já entregue. A qualificação e a promoção na loja ficam para o médio prazo, nos Planos 3 e 4 da IaC.
+[Percival 18 — Runtime](../../../nanobot/docs/plans/18-2026-12-28-percival-runtime-mcps-incluidos.md) ·
+[Percival 19 — Instalador](../../../nanobot/docs/plans/19-2026-12-28-percival-instalador-mcps-incluidos.md) ·
+[Percival 20 — Configuração](../../../nanobot/docs/plans/20-2026-12-28-percival-skill-configuracao-mcps.md) ·
+[Contrato dos apps MCP](../../../positronic-bean-IaC/docs/mcp-app-contract.md)
 
 ## Ponto de partida
 
-No checkout `1e3a17e`, o produto declara `3.0.1`. O Compose de referência monta
-`/app/.env` somente leitura, e o código lê a chave de inferência do ambiente,
-com fallback OpenAI. O manifesto PBLabs tem `INFERENCE_API_KEY` e
-`/app/reports`, porém o índice ainda precisa de `server.json` para o app.
-Os manifests em `docker/` integram o fluxo Docker MCP Toolkit e usam uma
-referência própria. A CI já tem smoke stdio e HTTP, SBOM e triagem Trivy com
-VEX existente. [Configuração](../../config.py) · [Perfil](../runtime-profile.md) ·
-[CI](../../.github/workflows/ci.yml) · [Toolkit](../../docker/README.md) ·
-[Manifesto PBLabs](../../../pblabs-mcp-index/servers/deep-research/pblabs.app.yaml)
+O produto declara `3.0.1`. O Compose monta `/app/.env` somente leitura,
+e a configuração aceita uma chave de inferência literal com fallback para
+`OPENAI_API_KEY`. O índice tem uma entrada draft com `INFERENCE_API_KEY`
+e `/app/reports`. A CI já exercita stdio e HTTP, build reproduzível e SBOM.
+O scan de CI tria achados contra o VEX histórico. O remote local e o label
+OCI ainda apontam para `bill-kopp-ai-dev/percival-deep-research`.
 
-## Perfil de execução e mudanças
+O AgentMail publicou e homologou `0.5.1` pelo fluxo de GitHub Actions
+por tag. Reusar o workflow de publicação validado nesse piloto e as
+próprias verificações de produto do Deep Research.
 
-- [ ] **1.1 · Implementar segredos por arquivo.** Acrescentar
-  `INFERENCE_API_KEY_FILE` no carregamento central de configuração. Usar
-  `/app/.secrets/inference_api_key` no perfil gerenciado e validar o
-  acesso pelo UID 1000. Um arquivo declarado ilegível, inválido ou vazio
-  deve produzir erro redigido e recusa explícita. Documentar a precedência
-  entre configuração gerenciada, ambiente de desenvolvimento, `/app/.env`
-  e fallback `OPENAI_API_KEY`. Conferir que o worker recebe a configuração
-  pelo mecanismo existente, sem valores de credencial em argv, diagnóstico
-  ou configuração do gestor.
-- [ ] **1.2 · Declarar o perfil de busca.** Qualificar primeiro DuckDuckGo ou
-  outro retriever já suportado que dispense chave, com uma fixture
-  determinística para CI. Para perfis que requerem segredo, como Brave,
-  mapear o equivalente `BRAVE_API_KEY_FILE` no carregador e no gestor e
-  exercitar a exigência condicional quando esse perfil for entregue. O parser
-  do índice atual trata arquivos
-  que correspondem a `required_secrets`; se o perfil condicional ainda não
-  for representável, publicar inicialmente apenas a configuração homologada
-  sem chave de busca e manter o outro perfil pendente de suporte explícito.
-  [Perfil de configuração](../../config.py:169) ·
-  [Resolução de segredos do catálogo](../../../nanobot/nanobot/mcp_docker/catalog.py:255)
-- [ ] **1.3 · Fechar mounts, recursos e rede.** Qualificar UID/GID 1000,
-  `/app/reports` como destino persistente, e escolher para `/app/logs` o
-  armazenamento mínimo que o runtime realmente exigir. Exercitar raiz
-  somente leitura, scratch limitado, init único e limites de memória e
-  processos na receita Docker. Entregar os valores para confirmação na
-  configuração efetiva do broker durante o Plano 18. Verificar a rede para o
-  endpoint de inferência e o retriever selecionados, incluindo ausência
-  de downloads de metadados no startup. Registrar as saídas e os mounts
-  que o cliente precisa provisionar. [Receita de referência](../../docker-compose.yml)
-- [ ] **1.4 · Validar a pesquisa pelo caminho real.** Exercitar pesquisa
-  controlada até `research_id`, leitura de fontes e geração de relatório
-  pela imagem. Confirmar preservação de contexto e fontes como dados
-  externos não confiáveis. Na origem, exercitar fila, worker, timeout da
-  chamada, cancelamento e nova chamada sã. Entregar o orçamento do app
-  para a prova de timeout de broker e cliente no Plano 18. Manter a execução em
-  processo worker. Um handshake isolado e o `/health` do perfil HTTP não
-  exercitam o pipeline. Reusar os probes de timeout e conformance e
-  manter qualquer ensaio com credenciais reais em escopo autorizado.
-  [Probes Docker](../../scripts/timeout_probe.py) · [Ferramentas e tempos](../../README.md)
+[CI](../../.github/workflows/ci.yml) · [Perfil atual](../runtime-profile.md) ·
+[Scan histórico](../security/2026-10-28-candidate-scan.md) ·
+[Padrão AgentMail](../../../percival-agentmail-mcp/docs/plans/2026-12-28-distribuicao-docker-hub-e-catalogo.md#padrão-para-os-mcps-oficiais) ·
+[Ficha AgentMail](../../../percival-agentmail-mcp/docs/plans/ficha-agentmail-0.5.1.md)
 
-## Publicação da imagem no Docker Hub
+## Etapa 1 — Perfil de execução e evidência local
 
-Adotar o workflow compartilhado depois do piloto do AgentMail. A tag
-autorizada dispara o fluxo após a CI verde do SHA candidato. A publicação
-usa gates automatizados e dispensa environment por MCP, revisão manual e
-regras de proteção de `main`.
-[Padrão adotado no AgentMail](../../../percival-agentmail-mcp/docs/plans/2026-12-28-distribuicao-docker-hub-e-catalogo.md#padrão-para-os-mcps-oficiais)
+- [ ] **Configuração.** Implementar `INFERENCE_API_KEY_FILE` no carregamento
+  central. Seguir a precedência do AgentMail para desenvolvimento
+  (literal primário não vazio, arquivo, fallback legado), considerando
+  que `/app/.env` fornece valores ausentes via `override=False`. No perfil
+  gerenciado, fornecer somente a referência
+  `/app/.secrets/inference_api_key`, em mount individual somente leitura,
+  legível pelo UID 1000. Sem literal primário, arquivo declarado ilegível,
+  inválido ou vazio deve falhar com erro redigido antes de qualquer
+  chamada externa. Preservar a compatibilidade com configurações atuais e
+  conferir a propagação da chave ao worker pelo mecanismo existente, com
+  argv, diagnósticos e configuração do gestor livres de valores secretos.
+- [ ] **Busca e rede.** Qualificar primeiro DuckDuckGo, perfil sem chave,
+  com fixtures locais de busca, páginas e inferência. Registrar as
+  conexões necessárias ao buscador, às páginas fonte e ao endpoint de
+  inferência. Conferir startup livre de downloads de metadados. Um perfil
+  Brave futuro precisa de `BRAVE_API_KEY_FILE` e suporte explícito à
+  exigência condicional no gestor e no índice.
+- [ ] **Receita.** Stdio com stdin aberto, stdout reservado a JSON-RPC,
+  diagnóstico sanitizado em stderr, sem TTY, portas ou healthcheck HTTP.
+  Aplicar UID/GID `1000:1000`, um init, raiz somente leitura, tmpfs de
+  64 MiB em `/tmp` com `noexec,nosuid,nodev`, `cap_drop: ALL` e
+  `no-new-privileges`. Medir o consumo para fixar limites de memória e
+  processos e o prazo de parada. Conferir o uso real de `/app/logs` e
+  `/app/reports` antes de fechar a receita e reconciliar o mount de dados
+  exigido pelo draft. O servidor devolve Markdown ao cliente. A ficha deve
+  indicar quem persiste os relatórios quando houver exportação.
+- [ ] **Pipeline e lifecycle.** Reusar os probes para comprovar
+  `initialize`, `tools/list`, busca rápida, pesquisa aprofundada até
+  `research_id`, contexto, fontes e relatório em fixture. Preservar os
+  envelopes e avisos de conteúdo externo. Verificar ausência de
+  configuração, fila, timeout, cancelamento, recuperação em nova chamada
+  e encerramento por EOF e sinais. Manter pesquisa e relatório em
+  workers isolados. Registrar tempos, consumo e orçamento para o Plano 18,
+  considerando os padrões de até 30 s de admissão e 90 s por worker.
+  Ensaio com provedor real depende de opt-in específico.
 
-- [ ] **2.1 · Preparar a candidata.** Confirmar a origem canônica
-  `p-bean-labs/percival-deep-research` e o destino público proposto
-  `docker.io/pbeanlabs/percival-deep-research`. Alinhar o remote e o
-  label OCI de origem antes de fixar o SHA. Usar `linux/amd64` e alinhar a
-  versão de `pyproject.toml`, tag Git `vX.Y.Z` e tag OCI `X.Y.Z`.
-  Se a tag Git ou OCI da versão já estiver ocupada, usar uma nova versão.
-- [ ] **2.2 · Adotar o workflow e qualificar o SHA.** Manter a CI deste MCP
-  como pré-requisito e chamar o workflow do AgentMail pelo SHA validado no
-  piloto. Passar o nome da imagem e os dois secrets declarados. Preparar
-  `scripts/docker-release-smoke.sh IMAGE VERSION` com pesquisa em fixture determinística e relatório sintético.
-  Conferir o contrato de build e evidência documentado no padrão compartilhado.
-  O operador habilita este repositório na lista de acesso aos secrets
-  `DOCKERHUB_USERNAME` e `DOCKERHUB_TOKEN` da organização `p-bean-labs`.
-  Os MCPs compartilham o token pessoal de amplo acesso usado pelo Percival.
-  A rotação atualiza o secret da organização e a sessão do host do Percival,
-  conforme o plano do AgentMail.
-- [ ] **2.3 · Publicar a candidata autorizada.** Com CI verde, secrets
-  disponíveis e tags Git e OCI livres, enviar a tag anotada para o SHA
-  exato. Usar tags OCI imutáveis. Se o destino não oferecer essa proteção,
-  aplicar a checagem de ausência e a serialização previstas no plano do
-  AgentMail antes de habilitar o push. O workflow testa a candidata,
-  gera SBOM e aplica os gates Trivy de vulnerabilidades e segredos antes
-  de enviar a mesma imagem. Registrar scanner, banco, imagem e achados.
-  Conferir os achados e o VEX existente no digest candidato. A triagem de
-  outro artefato não libera o gate automatizado vigente.
-  Reconciliar o digest publicado com a tag no registry e guardar a
-  atestação, o digest do manifesto `linux/amd64` e o image ID.
-- [ ] **2.4 · Homologar o pull público.** Em Engine limpo, puxar anonimamente
-  pelo digest e plataforma, conferir o image ID e reusar o smoke sobre o
-  mesmo artefato. Completar a prova de origem abaixo com o perfil aplicado
-  diretamente no Engine e registrar a evidência. Para HTTP 429, repetir com
-  backoff limitado no mesmo digest. Se o push ocorreu e falhou uma etapa
-  posterior, registrar **publicada, homologação pendente** e recuperar
-  somente a evidência ou verificação afetada, sem novo push.
+[Configuração](../../config.py) · [Carga do ambiente](../../runtime_env.py) ·
+[Compose](../../docker-compose.yml) · [Probe de pipeline](../../scripts/pipeline_probe.py) ·
+[Probe de timeout](../../scripts/timeout_probe.py)
 
-## Metadados e ficha para a integração no Percival
+## Etapa 2 — Candidata e publicação por tag
 
-- [ ] **3.1 · Fechar os metadados de distribuição.** Reusar as entradas no
-  `pblabs-mcp-index`, o schema externo de `server.json` pinado em
-  `2025-12-11` e a extensão operacional `pblabs.app.yaml` 0.2. Conferir
-  identidade MCP e ID estável do app, publisher, licença, versão, transporte `stdio`,
-  pacote `oci` com referência por digest, plataforma e parâmetros do perfil.
-  Manter os candidatos em `manifest-approved`, sem `approved_release`
-  e fora de `catalog.yaml` neste ciclo.
-  Na ficha, documentar efeitos das tools, mounts, rede, segredos por
-  referência, atualização e restauração. Registrar somente compatibilidade exercitada.
-- [ ] **3.2 · Entregar a ficha de release ao Percival.** Registrar ID estável,
-  referência OCI, versão, digest, plataforma, perfil efetivo e evidências da
-  etapa 2. Entregar à fase 1 do Plano 18 antes da refatoração do runtime e
-  manter a referência para o Plano 19. O bundle atestado por `positronic-apps`
-  fixa o digest do Docker Hub diretamente.
+### 2.1 · Preparar o SHA e o caller
 
-  [Contrato do app](../../../positronic-bean-IaC/docs/mcp-app-contract.md) ·
-  [Índice PBLabs](../../../pblabs-mcp-index/README.md) ·
-  [Distribuição do bundle](../../../positronic-apps/README.md) ·
-  [Plano 19](../../../nanobot/docs/plans/19-2026-12-28-percival-instalador-mcps-incluidos.md)
+- [ ] Confirmar a origem canônica proposta no GitHub
+  (`p-bean-labs/percival-deep-research`) e alinhar remote, documentação e
+  label OCI. Fechar um SHA de checkout limpo em `main`. Alinhar a versão
+  em `pyproject.toml`, lock, CLI, README, CHANGELOG e referências de
+  desenvolvimento aplicáveis. Usar tag Git `vX.Y.Z` e tag OCI `X.Y.Z`.
+- [ ] Tornar a CI existente chamável via `workflow_call`. O caller
+  `Release`, acionado por tag, executa `qualify` com a CI local e chama
+  `p-bean-labs/percival-agentmail-mcp/.github/workflows/publish-mcp-dockerhub.yml@b95c8959c2e638c1d36b7dab0c2a47056a99f6b1`
+  após seu sucesso. Passar `image: percival-deep-research`, encaminhar
+  explicitamente os dois secrets e conceder ao job `contents: read`,
+  `id-token: write` e `attestations: write`.
+- [ ] Conferir o contrato do workflow pinado para `Dockerfile`,
+  `pyproject.toml`, `uv.lock`, `scripts/write_docker_ci_manifest.py`
+  e `scripts/docker-release-smoke.sh IMAGE VERSION`. Implementar o smoke
+  com dados sintéticos e os probes reutilizáveis da etapa 1. Preservar a
+  prova de reproduzibilidade da CI. O workflow pinado passa `VERSION` e
+  `GIT_SHA`. O build normalizado da CI passa também `SOURCE_DATE_EPOCH`.
+  Vincular a evidência de release ao build efetivamente publicado e
+  verificar a compatibilidade com o contrato de normalização antes de
+  habilitar a tag. Se for necessário alterar o workflow compartilhado,
+  qualificar a revisão no AgentMail e fixar o novo SHA.
+- [ ] Rodar os checks locais aplicáveis e obter a CI de `main` verde no
+  SHA exato do remoto canônico. Reusar o run existente daquele SHA.
+  Corrigir falhas antes de criar a tag.
 
-## Aceite específico
+### 2.2 · Preparar o registry e os secrets
 
-- [ ] **Origem.** O digest publicado passa o smoke stdio com referência de segredo por
-  arquivo, `research_quick_search` em fixture e pesquisa com relatório.
-  Falha e cancelamento deixam o worker encerrado, o servidor utilizável e
-  os diagnósticos redigidos. Registrar tempos e pico de consumo.
-- [ ] **Integração no Percival.** Na instalação Percival, o servidor permanece pendente até configurar o
-  provedor, então publica suas ferramentas após o teste. Provar desativação
-  e reativação sem perder os relatórios persistidos. Ensaiar a troca de
-  versão com relatório sintético e documentar a política de retorno.
-- [ ] **Metadados.** Reconciliar o manifesto do índice com arquivos, volumes e perfil
-  efetivamente suportados. Criar a entrada externa `server.json` para
-  `pblabs.percival-deep-research` com o digest homologado, preservando
-  o fluxo independente do Toolkit. Reavaliar achados e VEX da candidata
-  publicada, vinculando a evidência ao artefato exato.
+- [ ] Confirmar que `docker.io/pbeanlabs/percival-deep-research` é público
+  e tem tags de versão imutáveis. O workflow pinado serializa releases
+  por imagem e depende dessa proteção. Se o destino não puder fornecê-la,
+  aplicar no fluxo compartilhado a checagem inequívoca de ausência da
+  tag combinada com a serialização antes de habilitar a publicação.
+- [ ] Cadastrar `DOCKERHUB_USERNAME` e `DOCKERHUB_TOKEN` em **Repository
+  secrets** do Deep Research, com a conta `pbeanlabs` e o token adotado no
+  AgentMail. A conta GitHub `p-bean-labs` é pessoal. Seguir a rotação
+  definida no AgentMail, que atualiza cada repositório adotante e a sessão
+  do host Percival. Usar os gates automatizados, sem environment por MCP,
+  revisores obrigatórios ou proteção extra de `main`.
+
+### 2.3 · Publicar o próprio artefato qualificado
+
+- [ ] Antes da tag autorizada, confrontar a candidata com o gate de
+  publicação de zero HIGH/CRITICAL em OS e bibliotecas, inclusive achados
+  sem correção (`ignore-unfixed: false`). A CI atual aceita achados
+  reconhecidos pelo VEX. Isso não satisfaz o gate do workflow compartilhado.
+  Se houver bloqueio, corrigir dependências ou bases, atualizar o lock
+  quando aplicável e requalificar a candidata. Usar o VEX histórico para
+  triagem e rastreabilidade.
+- [ ] Com CI verde, registry e secrets prontos, confirmar ausência das
+  tags Git e OCI. Se a consulta falhar, diagnosticar antes de prosseguir.
+  Criar a tag anotada no SHA exato e enviar somente essa ref.
+- [ ] O job `publish` constrói e carrega a imagem `linux/amd64`, confere
+  identidade OCI, executa o smoke e gera manifesto de build, SBOM CycloneDX
+  e relatórios Trivy. Executa o gate de vulnerabilidades e os scans de
+  segredos do repositório e da imagem. Registrar scanner, banco, source
+  SHA e image ID. Se o run omitir a data do banco, registrar a lacuna e
+  preservar eventual scan complementar do mesmo digest como evidência
+  própria.
+- [ ] Após os gates, o workflow envia a mesma imagem que testou. Reconciliar
+  o digest do push com o da tag no registry, registrar também o manifesto
+  de plataforma e verificar a atestação GitHub para o digest e repositório
+  canônicos. Preservar `release-record.json`, `registry-manifest.json`
+  e os demais arquivos do run em `release-evidence-<SHA>`.
+- [ ] O job `verify` usa Engine limpo e `DOCKER_CONFIG` vazio, puxa
+  anonimamente por digest em `linux/amd64`, confere identidade e repete
+  o smoke. Preservar `verify-record.json` em
+  `release-verification-<SHA>`. Para HTTP 429, aplicar o backoff
+  limitado do workflow no mesmo pin. Em erro de acesso ou manifesto
+  ausente, diagnosticar.
+- [ ] Se o push passar e uma etapa posterior falhar, registrar
+  **publicada, homologação pendente** e recuperar a atestação ou a
+  verificação separadamente pelo digest existente. Se os bytes ou o SHA
+  precisarem mudar após o envio da tag, abrir nova versão e preservar as
+  refs publicadas.
+
+## Etapa 3 — Homologar a origem e entregar a ficha
+
+- [ ] Homologar o perfil direto da etapa 1 sobre o mesmo digest do job
+  `verify`. Reusar a evidência desse job quando cobrir a combinação de
+  Engine e perfil requerida. Para as lacunas, usar a fixture descartável
+  Linux Engine 29.10.1 do Percival, sem cache e com `DOCKER_CONFIG` vazio.
+  Adquirir por `repo:tag@sha256:…` em `linux/amd64` e executar a receita
+  diretamente no Engine. Registrar versão e armazenamento do Engine,
+  digest do manifesto e identidade da configuração da imagem em campos
+  próprios, pois a apresentação de `.Id` pode variar conforme o store.
+- [ ] Registrar uma ficha canônica neste repositório com ID
+  `pblabs.percival-deep-research`, identidade MCP
+  `io.github.p-bean-labs/percival-deep-research`, publisher, licença,
+  origem, SHA, versão, tag Git e links dos runs. Incluir repositório OCI,
+  tag, digest de registry, digest de plataforma, image ID, plataforma,
+  atestação e evidências sanitizadas vinculadas ao artefato. Registrar
+  receita comprovada, cinco ferramentas, um recurso e quatro prompts,
+  mounts, rede, referências de segredo, limites, orçamento do worker,
+  prazo de parada e evidência de lifecycle. Indicar o digest anterior
+  utilizável ou a condição de primeira release oficial.
+- [ ] Entregar a referência à ficha à fase 1 do Plano 18 e usar os
+  metadados da etapa 4 para fechar a conferência. O Plano 18 verifica o
+  broker e o lifecycle gerenciado e repassa o pin ao Plano 19.
+
+## Etapa 4 — Reconciliar os metadados candidatos
+
+- [ ] Confirmar o remote do `pblabs-mcp-index` antes de escrever no
+  checkout autorizado. Criar `server.json` pelo schema pinado
+  `2025-12-11` com origem canônica e um pacote OCI stdio em
+  `repo@sha256:…`, usando o digest homologado.
+- [ ] Alinhar nome, versão, plataforma e perfil com `pblabs.app.yaml`
+  0.2. Manter `INFERENCE_API_KEY` em `required_secrets`; no
+  `server.json`, declarar o literal como secreto opcional e
+  `INFERENCE_API_KEY_FILE` como `filepath` obrigatório e não secreto,
+  sem valor preenchido. Declarar o mount individual obrigatório,
+  `secret`, `read-only`, `installation-configured`, sem caminho de host.
+  Reconciliar mounts de dados, rede e prazo de parada com a receita.
+  Registrar em `lifecycle.observed` apenas verificações do contexto
+  correspondente. Atualizar as observações do gestor após o Plano 18.
+- [ ] Vincular a ficha e a receita em `servers/deep-research/README.md`,
+  com efeitos das ferramentas, configuração, atualização e retorno.
+  Manter `manifest-approved`, sem `approved_release` e fora de
+  `catalog.yaml`. Preservar os metadados independentes do Toolkit.
+- [ ] Validar `server.json` diretamente contra o schema, conferir a
+  coerência com o draft YAML, executar `catalog.py --check` e os testes
+  aplicáveis do índice. A validação cruzada de `server.json` pelo gerador
+  cobre entradas promovidas. A futura promoção deve tratar a mesma
+  divergência registrada no AgentMail entre `required_secrets` e
+  literais secretos opcionais associados a referências obrigatórias.
+
+[Entrada Deep Research](../../../pblabs-mcp-index/servers/deep-research/pblabs.app.yaml) ·
+[Gerador do índice](../../../pblabs-mcp-index/scripts/catalog.py) ·
+[Metadados Toolkit](../../docker/README.md)
+
+## Aceite
+
+- [ ] **Origem entregue.** Digest público vinculado ao SHA, à plataforma,
+  aos gates e à prova de pesquisa completa no perfil direto com segredo
+  por arquivo. Falha e cancelamento encerram o worker e preservam a
+  capacidade de atender novas chamadas. O Plano 18 referencia a ficha
+  e o draft do índice reflete o artefato e o perfil comprovados.
+- [ ] **Integração nos planos do Percival.** O Plano 18 comprova registro
+  pendente, ativação, desativação e retorno pelo gestor. O Plano 19 prova
+  instalação e recuperação do bundle fixado. O Plano 20 prova a entrega
+  autenticada da configuração e a projeção do estado do app.
