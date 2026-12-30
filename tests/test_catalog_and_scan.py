@@ -147,7 +147,7 @@ def test_release_caller_matches_the_shared_workflow_contract():
     # SHA without that guard has to be an explicit, reviewed decision.
     assert (
         "p-bean-labs/percival-agentmail-mcp/.github/workflows/"
-        "publish-mcp-dockerhub.yml@bad121104a47af557a10d0b8cc454b5270f82f00"
+        "publish-mcp-dockerhub.yml@9503c6720b2f5f6873a2bdb056e4b02d94ef2eab"
     ) in release
     assert release.count("publish-mcp-dockerhub.yml@") == 1
     assert "image: percival-deep-research" in release

@@ -285,33 +285,33 @@ publicação e verificação reais, quando os bloqueios forem resolvidos.
   `DOCKERHUB_TOKEN`, sem revisores obrigatórios ou temporizador. Ela não
   comprova seus valores nem o cadastro como secrets de repositório.
 - [x] Confirmar que `docker.io/pbeanlabs/percival-deep-research` é público
-  e tem tags de versão imutáveis. **O destino não existe**: o registry
-  responde `NAME_UNKNOWN` em `/v2/pbeanlabs/percival-deep-research` e a API
-  do Hub responde 404; a listagem anônima de tags responde 401, o que a
-  distingue de um repositório privado. A primeira premissa cai e vale o
-  ramo alternativo. O namespace **suporta** a proteção: o registry expõe
-  `immutable_tags_settings={"enabled": true, "rules": [".*"]}` em
-  `pbeanlabs/percival-khan-calendar`, desligado em `percival` e em
-  `percival-agentmail-mcp`. A credencial do host (`pbeanlabs`, PAT de
-  escopo de registry) autentica em `auth.docker.io` com `pull,push` no
-  repositório-alvo e é rejeitada pela API do Hub (401 em `/v2/user/`): ela
-  não administra o Hub, portanto criar o repositório e habilitar as tags
-  imutáveis é ação do operador.
-  O ramo alternativo foi aplicado no fluxo compartilhado: o passo **Guard
+  e tem tags de versão imutáveis, e aplicar no fluxo compartilhado o ramo
+  alternativo da task quando o destino não puder fornecê-las.
+  Estado verificado em 2026-12-30: o repositório existe, `is_private: false`,
+  `immutable_tags_settings: {enabled: true, rules: [".*"]}`, e responde 200
+  à consulta anônima de repositório na API do Hub. O destino passou a
+  fornecer a proteção de que o workflow pinado depende.
+  O ramo alternativo foi aplicado de todo modo, porque a proteção do
+  registry é por repositório e não é garantida por contrato. O passo **Guard
   the destination registry** em
-  `publish-mcp-dockerhub.yml@bad121104a47af557a10d0b8cc454b5270f82f00`
-  prova a ausência da tag de forma inequívoca — só o `MANIFEST_UNKNOWN`
-  do registry a comprova, e qualquer outra resposta (401, 403, 429, 5xx,
-  rede) aborta a publicação. O passo também exige repositório existente e
-  legível sem credenciais, porque o pull anônimo do job `verify` exigiria
-  isso. Ele roda no mesmo grupo de serialização por imagem
+  `publish-mcp-dockerhub.yml@9503c6720b2f5f6873a2bdb056e4b02d94ef2eab`
+  prova a ausência da tag de forma inequívoca — só o `MANIFEST_UNKNOWN` do
+  registry a comprova, e qualquer outra resposta (401, 403, 429, 5xx, rede)
+  aborta a publicação. A prova é feita com as credenciais e sem elas: a
+  leitura anônima é o que garante a leitura pública de que o pull do job
+  `verify` depende. O passo roda no mesmo grupo de serialização por imagem
   (`mcp-dockerhub-<imagem>`, `cancel-in-progress: false`), de modo que a
-  checagem e o push não se sobrepõem. Evidência: 9 testes em
-  `percival-agentmail-mcp/tests/test_registry_guard.py` contra um registry
-  falso (público sem a tag, tag já existente, repositório inexistente,
-  repositório privado, resposta inconclusiva, 404 sem `MANIFEST_UNKNOWN`,
-  credenciais rejeitadas) e a execução do guard contra o Docker Hub real.
-  O caller foi repinado para o SHA acima.
+  checagem e o push não se sobrepõem.
+  A primeira versão do guard consultava a listagem de tags e foi corrigida:
+  um repositório vazio responde `NAME_UNKNOWN` na listagem, exatamente como
+  um repositório inexistente, e o guard reprovava a primeira release de um
+  destino público recém-criado com diagnóstico errado. O endpoint de
+  manifest separa os casos, e é nele que a ausência se prova.
+  Evidência: 11 testes em `percival-agentmail-mcp/tests/test_registry_guard.py`
+  contra um registry falso e a execução do guard contra o Docker Hub real em
+  quatro destinos: o alvo público e vazio (aprovado), tag já existente
+  (recusado), tag ausente em repositório público (aprovado) e repositório
+  inexistente (recusado).
 - [x] Criar `pbeanlabs/percival-deep-research` como **público** e habilitar
   `immutable_tags_settings` com a regra `.*`, no mesmo padrão de
   `pbeanlabs/percival-khan-calendar`. Em 2026-12-30, o repositório foi criado
