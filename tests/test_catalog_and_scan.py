@@ -155,3 +155,16 @@ def test_release_caller_matches_the_shared_workflow_contract():
     assert "--expected-version" in smoke
     assert "ExposedPorts" not in smoke
     assert "HostConfig.PortBindings" in probe
+
+
+def test_reproducible_build_script_loads_a_single_image():
+    script = (PROJECT_ROOT / "scripts/check_reproducible_build.sh").read_text(encoding="utf-8")
+    ci = (PROJECT_ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+
+    assert "docker buildx build" in script
+    assert "--load" in script
+    assert "--provenance=false" in script
+    assert "--sbom=false" in script
+    assert "docker image rm" in script
+    assert "check_reproducible_build.sh" in ci
+    assert "docker buildx prune -af" in ci

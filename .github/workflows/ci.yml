@@ -154,10 +154,34 @@ jobs:
         run: python3 scripts/write_docker_ci_manifest.py --image percival-deep-research:ci --source-sha "$GITHUB_SHA" --lock uv.lock --output docker-build-manifest.json
       - name: Reproducible build check
         # Two clean builds of the same source must produce the same image.
-        # `--provenance=false` is used by the helper because the default
-        # attestation embeds per-build metadata in the OCI index; the
-        # platform manifest (the reproducible identity) is compared.
-        run: bash scripts/check_reproducible_build.sh percival-deep-research:repro
+        # The helper loads each result: setup-buildx-action uses a container
+        # builder, and without --load the tag never reaches `docker images`.
+        # Prune the builder cache first so the extra build fits beside the
+        # already loaded :ci image. Job logs require admin access, so a
+        # failure is copied into annotations. No heredoc: an indented
+        # terminator is a shell syntax error.
+        run: |
+          set +e
+          docker buildx prune -af > prune.txt 2>&1
+          docker image prune -f >> prune.txt 2>&1
+          df -h / > df.txt
+          bash scripts/check_reproducible_build.sh percival-deep-research:repro > repro-out.txt 2>&1
+          status=$?
+          cat df.txt
+          cat repro-out.txt
+          if [ "$status" -ne 0 ]; then
+            {
+              echo "disk:"
+              cat df.txt
+              echo "repro:"
+              tail -n 25 repro-out.txt
+            } > repro-ann.txt
+            while IFS= read -r line; do
+              [ -z "$line" ] && continue
+              printf '::error::%s\n' "${line//%/%25}"
+            done < repro-ann.txt
+            exit "$status"
+          fi
       - name: Generate CycloneDX SBOM
         uses: anchore/sbom-action@v0
         with:

@@ -273,7 +273,12 @@ publicação e verificação reais, quando os bloqueios forem resolvidos.
   falhou e o job Docker não iniciou. A falha de teste compatível com o
   ambiente da CI é o caminho absoluto `/home/bill/Projects/...` em
   `test_patch_idempotente`; a suíte local, onde esse caminho existe,
-  passava. Corrigir antes de criar a tag. Não marcar este item sem o
+  passava. O run `52794394850` de `661baa1` passou o job de teste, mas
+  o passo de build reproduzível saiu com código 1 em 1m52s, cedo demais
+  para dois builds limpos completos, e a anotação não trouxe a causa.
+  O helper agora usa `docker buildx build --load` (o builder de
+  `setup-buildx-action` não publica a tag sem isso) e a CI descarta o
+  cache do builder antes da comparação. Não marcar este item sem o
   run verde do SHA enviado.
 
 ### 2.2 · Preparar o registry e os secrets
