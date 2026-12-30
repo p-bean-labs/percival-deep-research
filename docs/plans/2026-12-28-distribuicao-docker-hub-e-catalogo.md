@@ -203,6 +203,14 @@ próprias verificações de produto do Deep Research.
 
 ## Etapa 2 — Candidata e publicação por tag
 
+### Prioridade — remediação antes da publicação
+
+Executar primeiro o [plano de remediação de `orjson`](2026-12-30-remediacao-orjson.md).
+A candidata usará `meteorjson` com compatibilidade para imports como solução
+transitória, condicionada à comprovação de segurança e funcionamento. Depois
+retomar esta etapa no SHA qualificado, mantendo o gate de zero HIGH/CRITICAL.
+A remediação não substitui as verificações de CI, registry e release abaixo.
+
 ### Preparação parcial — 2026-12-30
 
 O caller de release, a CI reutilizável, o smoke sintético e a identidade
