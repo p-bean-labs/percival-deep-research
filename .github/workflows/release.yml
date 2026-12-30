@@ -12,7 +12,7 @@ jobs:
     uses: ./.github/workflows/ci.yml
   publish:
     needs: qualify
-    uses: p-bean-labs/percival-agentmail-mcp/.github/workflows/publish-mcp-dockerhub.yml@b95c8959c2e638c1d36b7dab0c2a47056a99f6b1
+    uses: p-bean-labs/percival-agentmail-mcp/.github/workflows/publish-mcp-dockerhub.yml@bad121104a47af557a10d0b8cc454b5270f82f00
     permissions:
       contents: read
       id-token: write

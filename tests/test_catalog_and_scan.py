@@ -141,10 +141,15 @@ def test_release_caller_matches_the_shared_workflow_contract():
     assert re.search(r"aquasecurity/trivy-action@[0-9a-f]{40}", ci)
 
     assert "uses: ./.github/workflows/ci.yml" in release
+    # The pinned shared workflow must carry the destination guard: it proves,
+    # with an unambiguous MANIFEST_UNKNOWN from the registry, that the
+    # version tag is absent before the image is published. Re-pinning to a
+    # SHA without that guard has to be an explicit, reviewed decision.
     assert (
         "p-bean-labs/percival-agentmail-mcp/.github/workflows/"
-        "publish-mcp-dockerhub.yml@b95c8959c2e638c1d36b7dab0c2a47056a99f6b1"
+        "publish-mcp-dockerhub.yml@bad121104a47af557a10d0b8cc454b5270f82f00"
     ) in release
+    assert release.count("publish-mcp-dockerhub.yml@") == 1
     assert "image: percival-deep-research" in release
     assert "DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}" in release
     assert "DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}" in release

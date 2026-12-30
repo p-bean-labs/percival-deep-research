@@ -284,11 +284,40 @@ publicação e verificação reais, quando os bloqueios forem resolvidos.
   A captura de 2026-12-30 mostra nele os secrets `DOCKERHUB_USERNAME` e
   `DOCKERHUB_TOKEN`, sem revisores obrigatórios ou temporizador. Ela não
   comprova seus valores nem o cadastro como secrets de repositório.
-- [ ] Confirmar que `docker.io/pbeanlabs/percival-deep-research` é público
-  e tem tags de versão imutáveis. O workflow pinado serializa releases
-  por imagem e depende dessa proteção. Se o destino não puder fornecê-la,
-  aplicar no fluxo compartilhado a checagem inequívoca de ausência da
-  tag combinada com a serialização antes de habilitar a publicação.
+- [x] Confirmar que `docker.io/pbeanlabs/percival-deep-research` é público
+  e tem tags de versão imutáveis. **O destino não existe**: o registry
+  responde `NAME_UNKNOWN` em `/v2/pbeanlabs/percival-deep-research` e a API
+  do Hub responde 404; a listagem anônima de tags responde 401, o que a
+  distingue de um repositório privado. A primeira premissa cai e vale o
+  ramo alternativo. O namespace **suporta** a proteção: o registry expõe
+  `immutable_tags_settings={"enabled": true, "rules": [".*"]}` em
+  `pbeanlabs/percival-khan-calendar`, desligado em `percival` e em
+  `percival-agentmail-mcp`. A credencial do host (`pbeanlabs`, PAT de
+  escopo de registry) autentica em `auth.docker.io` com `pull,push` no
+  repositório-alvo e é rejeitada pela API do Hub (401 em `/v2/user/`): ela
+  não administra o Hub, portanto criar o repositório e habilitar as tags
+  imutáveis é ação do operador.
+  O ramo alternativo foi aplicado no fluxo compartilhado: o passo **Guard
+  the destination registry** em
+  `publish-mcp-dockerhub.yml@bad121104a47af557a10d0b8cc454b5270f82f00`
+  prova a ausência da tag de forma inequívoca — só o `MANIFEST_UNKNOWN`
+  do registry a comprova, e qualquer outra resposta (401, 403, 429, 5xx,
+  rede) aborta a publicação. O passo também exige repositório existente e
+  legível sem credenciais, porque o pull anônimo do job `verify` exigiria
+  isso. Ele roda no mesmo grupo de serialização por imagem
+  (`mcp-dockerhub-<imagem>`, `cancel-in-progress: false`), de modo que a
+  checagem e o push não se sobrepõem. Evidência: 9 testes em
+  `percival-agentmail-mcp/tests/test_registry_guard.py` contra um registry
+  falso (público sem a tag, tag já existente, repositório inexistente,
+  repositório privado, resposta inconclusiva, 404 sem `MANIFEST_UNKNOWN`,
+  credenciais rejeitadas) e a execução do guard contra o Docker Hub real.
+  O caller foi repinado para o SHA acima.
+- [ ] Ação do operador: criar `pbeanlabs/percival-deep-research` como
+  **público** e habilitar `immutable_tags_settings` com a regra `.*`, no
+  mesmo padrão de `pbeanlabs/percival-khan-calendar`. Sem isso o guard
+  aborta a release com "does not exist; create the repository as public
+  before publishing"; e o primeiro push criaria o repositório privado, o
+  que quebraria o pull anônimo do job `verify`.
 - [x] Cadastrar `DOCKERHUB_USERNAME` e `DOCKERHUB_TOKEN` em **Repository
   secrets** do Deep Research, com a conta `pbeanlabs` e o token adotado no
   AgentMail. Os secrets já cadastrados no environment `release` não são
