@@ -6,6 +6,7 @@ import re
 
 from fastapi.responses import JSONResponse
 
+from config import load_settings
 from percival_research import __version__
 from percival_research.app import mcp
 
@@ -22,12 +23,11 @@ def _check_inference_configured() -> bool:
     an unexpanded `${...}` placeholder) marks the configuration invalid: the
     upstream only fails later, on the first provider call.
     """
-    has_endpoint_or_key = bool(
-        os.getenv("INFERENCE_API_KEY")
-        or os.getenv("OPENAI_API_KEY")
-        or os.getenv("INFERENCE_BASE_URL")
-        or os.getenv("OPENAI_BASE_URL")
-    )
+    try:
+        settings = load_settings()
+    except ValueError:
+        return False
+    has_endpoint_or_key = bool(settings.inference_api_key or settings.inference_base_url)
     if not has_endpoint_or_key:
         return False
 

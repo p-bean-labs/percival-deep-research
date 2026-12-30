@@ -100,7 +100,7 @@ def populate_inference_slots(settings: Settings) -> None:
     #    direto, ignorando nossa configuração canônica `INFERENCE_*`.
     #    Propagamos para o namespace legacy para que o embedding client
     #    seja instanciado com o MESMO endpoint/key que o chat client.
-    if settings.inference_api_key and not os.getenv("OPENAI_API_KEY"):
+    if settings.inference_api_key:
         os.environ["OPENAI_API_KEY"] = settings.inference_api_key
     if settings.inference_base_url and not os.getenv("OPENAI_BASE_URL"):
         os.environ["OPENAI_BASE_URL"] = settings.inference_base_url

@@ -152,7 +152,7 @@ class TestDebugLogQueriesRuntime:
     async def test_env_alterada_runtime_tem_efeito(
         self, clean_app_state, mock_gpt_researcher, monkeypatch
     ):
-        """Configurando env após import, o toggle deve funcionar."""
+        """Mesmo em debug, consultas não devem ser registradas."""
         from percival_research.tools.deep_research import deep_research
 
         # Garantir não-debug
@@ -162,12 +162,8 @@ class TestDebugLogQueriesRuntime:
 
         with patch("percival_research.metrics.logger") as mock_logger:
             await deep_research("query basica")
-            # Deve usar .debug() porque DEBUG_LOG_QUERIES=true agora
-            mock_logger.debug.assert_called()
-            # E não .info()
-            assert not mock_logger.info.called or any(
-                "deep_research" not in str(c) for c in mock_logger.info.call_args_list
-            )
+            mock_logger.info.assert_called()
+            assert "query basica" not in mock_logger.info.call_args[0][0]
 
 
 class TestFormatContextWithSourcesHandlesNone:

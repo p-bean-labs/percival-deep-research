@@ -705,15 +705,14 @@ def handle_exception(e: Exception, operation: str, correlation_id: str | None = 
     """
     Handles exceptions without leaking internal details to the agent.
 
-    The full stack trace is logged to stderr (visible to the operator only).
+    Only the exception type is logged; provider messages can contain secrets.
     The agent receives only a safe, generic plain-text error message starting
     with 'Error:' so that Nanobot's runner can detect it as a tool error and
     append its debugging hint automatically. The `correlation_id` allows the
     operator to find the matching log entry.
     """
     cid = correlation_id or new_correlation_id()
-    # Full log internally — Fix [A1]
-    logger.exception(f"{operation} failed (cid={cid})")
+    logger.error(f"{operation} failed (cid={cid}, error_type={type(e).__name__})")
     # Generic, safe plain-text message for the agent
     return (
         f"Error: Failed to execute '{operation}' "

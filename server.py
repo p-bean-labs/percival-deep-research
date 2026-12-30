@@ -138,7 +138,7 @@ def run_server() -> None:
         else:
             raise ValueError(f"Unsupported transport: {transport}")
     except Exception as e:
-        logger.error(f"Failed to start MCP server: {str(e)}")
+        logger.error(f"Failed to start MCP server (error_type={type(e).__name__})")
     finally:
         # Audit rodada 3 BUG-server: restaura o sink default configurado
         # por `utils.configure` no import-time. Garante que módulos

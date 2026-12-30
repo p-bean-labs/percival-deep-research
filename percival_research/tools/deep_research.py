@@ -167,7 +167,7 @@ async def _do_deep_research(query: str, include_context: bool, cid: str) -> str:
             _app.registry.add_researcher(research_id, researcher)
         except Exception as add_err:
             # Audit rodada 2 BUG-5 — registry rejeita quando saturado.
-            logger.error(f"[{cid}] add_researcher failed: {add_err}")
+            logger.error(f"[{cid}] add_researcher failed")
             _app.metrics.record_error("deep_research")
             return handle_exception(
                 add_err,
@@ -187,7 +187,7 @@ async def _do_deep_research(query: str, include_context: bool, cid: str) -> str:
             # Em caso de falha ao extrair dados, evicta o researcher para
             # não segurar recursos (HTTP clients, contexto) até o TTL.
             _app.registry.evict_researcher(research_id)
-            logger.error(f"[{cid}] Failed to extract research data: {e}")
+            logger.error(f"[{cid}] Failed to extract research data: {type(e).__name__}")
             _app.metrics.record_error("deep_research")
             return handle_exception(e, "Deep research", cid)
 

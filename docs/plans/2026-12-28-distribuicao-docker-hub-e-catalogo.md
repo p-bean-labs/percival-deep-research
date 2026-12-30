@@ -43,9 +43,8 @@ próprias verificações de produto do Deep Research.
 ## Decisões de execução
 
 - A origem canônica adotada é `p-bean-labs/percival-deep-research`.
-- A primeira release oficial será `3.1.0` se a implementação do plano
-  não exigir alterações no código do servidor MCP. Se exigir qualquer
-  correção ou alteração nesse código, será `3.1.1`. Verificar a
+- A primeira release oficial será `3.1.1`: a etapa 1 exigiu alterações
+  no código do servidor MCP, conforme a decisão registrada. Verificar a
   disponibilidade das tags Git e OCI da versão aplicável antes de criá-las.
 - Começar pela implementação e qualificação local. Push, publicação no
   Docker Hub e atualização do índice externo ficam para a etapa de
@@ -63,7 +62,7 @@ próprias verificações de produto do Deep Research.
 
 ## Etapa 1 — Perfil de execução e evidência local
 
-- [ ] **Configuração.** Resolver `INFERENCE_API_KEY_FILE` na carga central.
+- [x] **Configuração.** Resolver `INFERENCE_API_KEY_FILE` na carga central.
   Depois do `load_dotenv(override=False)`, usar literal primário não
   vazio, arquivo e fallback legado, nessa ordem. Se o arquivo for a
   fonte selecionada, caminho vazio, arquivo ausente, ilegível ou conteúdo
@@ -86,7 +85,7 @@ próprias verificações de produto do Deep Research.
   Manter valores fora de argv, diagnósticos e da configuração do gestor.
   Atualizar a documentação do perfil, da precedência e da configuração
   preservada do Positronic por `/app/.env`.
-- [ ] **Busca e rede.** Adotar `RETRIEVER=duckduckgo` inicialmente.
+- [x] **Busca e rede.** Adotar `RETRIEVER=duckduckgo` inicialmente.
   O adaptador tenta DuckDuckGo e, em caso de falha ou resultado vazio,
   Yahoo, com 5 s de timeout de socket por tentativa. Exercitar seleção e
   fallback com doubles nos testes Python. No smoke Docker, usar SearX
@@ -141,6 +140,25 @@ próprias verificações de produto do Deep Research.
   completas via `handle_exception` e a busca rápida registra a consulta
   diretamente. Corrigir os caminhos que exponham credenciais ou corpos
   sensíveis. Ensaio com provedor real depende de opt-in específico.
+
+### Evidência local parcial — 2026-12-30
+
+- A imagem local `percival-deep-research:stage1-local` com ID
+  `sha256:1839281630106f0deb7dcfeefad45faf2af98e895595beabdc93a69b9950bc45`
+  passou no [probe direto](../../scripts/docker_direct_pipeline_probe.py):
+  handshake, cinco ferramentas, pesquisa, fontes, contexto, relatório e
+  recurso em cache, em rede interna com SearX, páginas e inferência
+  sintéticos. O servidor de inferência exige o segredo do bind individual.
+  A receita não montou logs nem reports; não houve porta publicada nem TTY.
+- A suíte Python passou com 466 testes, 3 skips e cobertura de 89,10%; os
+  testes cobrem os backends, falha de relatório e coleta do worker cancelado.
+  O probe anterior de timeout, na imagem anterior à validação adicional de
+  placeholders, retornou em 2,029 s para limite de 2 s e encerrou por EOF.
+- Permanecem pendentes: medições representativas de memória, processos e
+  parada; SIGTERM e SIGINT; saturação da fila; falhas e recuperação com nova
+  pesquisa no perfil Docker direto. A evidência atual não qualifica limites
+  para o Plano 18 nem encerra a etapa 1. O ensaio de timeout usa rede host e
+  chave sintética literal; repetir no perfil direto para vinculá-lo à receita.
 
 [Configuração](../../config.py) · [Carga do ambiente](../../runtime_env.py) ·
 [Ponte de inferência](../../llm_bridge.py) ·
@@ -203,11 +221,12 @@ próprias verificações de produto do Deep Research.
   por imagem e depende dessa proteção. Se o destino não puder fornecê-la,
   aplicar no fluxo compartilhado a checagem inequívoca de ausência da
   tag combinada com a serialização antes de habilitar a publicação.
-- [ ] Cadastrar `DOCKERHUB_USERNAME` e `DOCKERHUB_TOKEN` em **Repository
+- [x] Cadastrar `DOCKERHUB_USERNAME` e `DOCKERHUB_TOKEN` em **Repository
   secrets** do Deep Research, com a conta `pbeanlabs` e o token adotado no
   AgentMail. Os secrets já cadastrados no environment `release` não são
   automaticamente encaminhados pelo caller planejado; confirmar o cadastro
-  no escopo do repositório. A conta GitHub `p-bean-labs` é pessoal. Seguir
+  no escopo do repositório. `gh secret list` e captura de 2026-12-30
+  confirmaram ambos os nomes; os valores e sua validade não são visíveis. A conta GitHub `p-bean-labs` é pessoal. Seguir
   a rotação definida no AgentMail, que atualiza cada repositório adotante e
   a sessão do host Percival. Usar os gates automatizados, sem environment por MCP,
   revisores obrigatórios ou proteção extra de `main`.

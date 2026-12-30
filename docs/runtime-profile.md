@@ -10,8 +10,8 @@ The image ships the security posture it can control (non-root `percival`
 UID 1000, no init embedded, no `apt`, no setuid binaries). The remaining
 posture — read-only rootfs, capability drop, `no-new-privileges`, the
 secret mount, network profile — is decided by whoever creates the
-container. The `docker-compose.yml` in this repository encodes the
-reference profile; the managers must reproduce it.
+container. The managed stdio profile below is exercised directly; Compose remains a local
+fixture and preserves the Positronic `/app/.env` integration.
 
 ## Reference profile
 
@@ -27,13 +27,22 @@ reference profile; the managers must reproduce it.
 | `tmpfs` | `/tmp:size=64m,mode=1777,noexec,nosuid,nodev` | Scratch space for the worker, not persisted. |
 | `network` | default bridge or an internal network | Outbound access is required **only** to the configured inference endpoint and retriever. See the network policy below. |
 
-## Mounts
+## Mounts and inference configuration
 
-| Path | Mode | Content |
-|---|---|---|
-| `/app/.env` | read-only bind, host file mode `0600` | `INFERENCE_API_KEY`, `INFERENCE_BASE_URL`, `INFERENCE_LLM`, optional `BRAVE_API_KEY`. **Never** passed as environment variables and never copied into the container filesystem. |
-| `/app/logs` | bind, UID 1000 writable | Server logs. |
-| `/app/reports` | bind, UID 1000 writable | Report artifacts (the server returns reports as text; this path exists for operator-side exports). |
+The managed profile supplies `INFERENCE_API_KEY_FILE=/app/.secrets/inference_api_key`
+through an individual read-only bind of a regular file readable by UID 1000.
+A nonempty `INFERENCE_API_KEY` takes precedence; otherwise the selected file
+is read and validated, followed by the legacy `OPENAI_API_KEY` fallback only
+when no file was configured. An invalid selected file fails closed, even if an
+endpoint or legacy key is configured. With no key source, a custom inference
+URL remains supported. The effective key is propagated to the upstream client.
+
+Positronic's existing `/app/.env` read-only bind remains supported and is
+loaded without overriding process environment variables. For direct stdio,
+logs go to stderr and reports are returned as text: no `/app/logs` or
+`/app/reports` bind is needed for the synthetic pipeline. Clients may export
+reports themselves. Research sessions, contexts and cache are in process
+memory and expire according to their configured TTL.
 
 Do not mount a host package cache (`/var/cache/pacman/pkg`,
 `/var/cache/apt`, a shared pip cache) into the container. The broker
@@ -48,9 +57,11 @@ bundled model-cost map, so **startup and pipeline initialization do not
 download metadata from the Internet**. The only outbound traffic the
 server generates is to:
 
-1. the configured inference endpoint (`INFERENCE_BASE_URL`), and
-2. the configured retriever (`RETRIEVER=duckduckgo` by default; `searx`,
-   `brave`, `tavily`, … also supported by the pinned upstream registry).
+1. the configured inference endpoint (`INFERENCE_BASE_URL`);
+2. DuckDuckGo and, on failure or empty results, Yahoo for the default
+   `RETRIEVER=duckduckgo` (five-second socket timeout per attempt); and
+3. source pages returned by the retriever. Other configured retrievers, such
+   as SearX or Brave, require access to their own endpoints.
 
 `/health` validates that the configured retriever exists in the embedded
 `gpt-researcher` registry and that its required environment variables are

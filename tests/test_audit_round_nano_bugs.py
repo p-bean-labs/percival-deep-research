@@ -64,8 +64,8 @@ class TestInferencePropagatesToLegacyOpenAINamespace:
         assert os.environ["OPENAI_API_KEY"] == "sk-test"
         assert os.environ["OPENAI_BASE_URL"] == "https://api.venice.ai/api/v1"
 
-    def test_legacy_openai_key_nao_foi_sobrescrito(self, fresh_env):
-        """Se OPENAI_API_KEY já está setado (compat), NÃO sobrescrever."""
+    def test_canonical_key_overrides_legacy_upstream(self, fresh_env):
+        """The upstream receives the same selected key as the server."""
         from config import load_settings
         from llm_bridge import populate_inference_slots
 
@@ -76,8 +76,7 @@ class TestInferencePropagatesToLegacyOpenAINamespace:
         s = load_settings()
         populate_inference_slots(s)
 
-        # Legacy tem precedência sobre o canônico
-        assert os.environ["OPENAI_API_KEY"] == "sk-legacy-priority"
+        assert os.environ["OPENAI_API_KEY"] == "sk-new"
 
     def test_minimax_endpoint_propaga(self, fresh_env):
         """Caso de uso: o agente usa MiniMax; o MCP propaga."""

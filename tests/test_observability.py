@@ -96,7 +96,7 @@ class TestLogSafeQuery:
             logged = mock_logger.info.call_args[0][0]
             assert "crl-test" in logged
             assert "a" * 81 not in logged  # truncado
-            assert "a" * 80 in logged  # preview presente
+            assert "a" * 80 not in logged
 
     def test_newlines_removidos(self):
         from percival_research.metrics import log_query_safe
@@ -104,7 +104,7 @@ class TestLogSafeQuery:
         with patch("percival_research.metrics.logger") as mock_logger:
             log_query_safe("Deep research", "linha1\nlinha2", "crl-x")
             logged = mock_logger.info.call_args[0][0]
-            assert "\n" not in logged.split("preview=")[1]
+            assert "linha1" not in logged and "linha2" not in logged
 
     def test_debug_mode_loga_query_completa(self, monkeypatch):
         """Audit rodada 3 BUG-3R-1: agora a env é lida em runtime
@@ -115,9 +115,8 @@ class TestLogSafeQuery:
 
         with patch("percival_research.metrics.logger") as mock_logger:
             log_query_safe("Deep research", "secret query", "crl-d")
-            mock_logger.debug.assert_called_once()
-            logged = mock_logger.debug.call_args[0][0]
-            assert "secret query" in logged
+            logged = mock_logger.info.call_args[0][0]
+            assert "secret query" not in logged
         monkeypatch.delenv("PERCIVAL_DEBUG_LOG_QUERIES", raising=False)
 
 

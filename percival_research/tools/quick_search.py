@@ -26,7 +26,7 @@ async def quick_search(query: str) -> str:
     except ValueError as e:
         return f"Error: {str(e)} (correlation_id={cid})"
 
-    logger.info(f"[{cid}] Starting quick search: {query!r}")
+    logger.info(f"[{cid}] Starting quick search")
 
     # N1 fix (rodada 4): rate-limit assim como deep_research. Sem isso,
     # 100 calls paralelas disparam 100 GPTResearcher (~200MB cada) sem
@@ -73,7 +73,7 @@ async def _do_quick_search(query: str, cid: str) -> str:
         _app.metrics.record_error("quick_search")
         return handle_exception(e, "Quick search", cid)
 
-    logger.info(f"[{cid}] Quick search complete. query={query!r}")
+    logger.info(f"[{cid}] Quick search complete")
 
     result_count = len(search_results) if search_results else 0
     lines = [f"result_count: {result_count}", ""]

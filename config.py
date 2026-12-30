@@ -19,6 +19,7 @@ import os
 import re
 import sys
 from dataclasses import dataclass
+from pathlib import Path
 
 from loguru import logger
 
@@ -76,6 +77,29 @@ def _env_str_fallback(primary: str, fallback: str, default: str = "") -> str:
         )
         return legacy
     return default
+
+
+def _inference_key() -> str:
+    """Resolve the selected source without exposing paths or contents on failure."""
+    literal = os.getenv("INFERENCE_API_KEY")
+    if literal:
+        return literal
+    if "INFERENCE_API_KEY_FILE" in os.environ:
+        path = os.environ["INFERENCE_API_KEY_FILE"]
+        try:
+            if not path or not Path(path).is_file():
+                raise ValueError
+            key = Path(path).read_text(encoding="utf-8").strip()
+            if (
+                not key
+                or any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in key)
+                or any(marker in key for marker in PLACEHOLDER_OPENERS)
+            ):
+                raise ValueError
+            return key
+        except (OSError, UnicodeError, ValueError):
+            raise ValueError("Invalid or unreadable INFERENCE_API_KEY_FILE") from None
+    return _env_str_fallback("INFERENCE_API_KEY", "OPENAI_API_KEY")
 
 
 def _env_bool(name: str, default: bool = False) -> bool:
@@ -177,7 +201,7 @@ def load_settings() -> Settings:
       - `default_retriever` default = "duckduckgo" (sem chave de API).
     """
     # Inference (canônico, com fallback)
-    inference_api_key = _env_str_fallback("INFERENCE_API_KEY", "OPENAI_API_KEY")
+    inference_api_key = _inference_key()
     inference_base_url = _env_str_fallback("INFERENCE_BASE_URL", "OPENAI_BASE_URL")
     inference_llm = os.getenv("INFERENCE_LLM", "openai:gpt-4o-mini")
     # S6 fix (roda 5): emite WARN cedo se `INFERENCE_LLM` está em formato
