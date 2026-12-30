@@ -2,9 +2,9 @@
   "@context": "https://openvex.dev/ns/v0.2.0",
   "@id": "https://github.com/bill-kopp-ai-dev/percival-deep-research/vex/2026-10-28-deep-research",
   "author": "percival.OS contributors",
-  "timestamp": "2026-10-28T00:00:00Z",
-  "version": 1,
-  "tooling": "percival-deep-research stage-2 remediation (Trivy 0.76.1)",
+  "timestamp": "2026-12-30T16:05:00Z",
+  "version": 2,
+  "tooling": "percival-deep-research orjson remediation scan (Trivy 0.76.1)",
   "statements": [
     {
       "vulnerability": {
@@ -203,6 +203,582 @@
       ],
       "status": "under_investigation",
       "justification": "Same dependency chain and owner decision as CVE-2026-114612."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144334",
+        "description": "filelock: Planted Windows path prevents private soft-lock recovery"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144335",
+        "description": "filelock: filelock: Denial of service via improper lock reset in child processes"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144340",
+        "description": "filelock: filelock: Denial of Service via worker thread exhaustion in asynchronous locking"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144349",
+        "description": "filelock: filelock: Unauthorized directory deletion via directory manipulation in shared folders"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144395",
+        "description": "filelock is a platform-independent file lock for Python. Prior to 4.3. ..."
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144333",
+        "description": "filelock: filelock: Denial of Service via excessive files in shared claims directory"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144336",
+        "description": "filelock: filelock: Denial of Service via excessive CPU consumption during lock database schema loading"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144338",
+        "description": "filelock: filelock: Denial of Service via shared directory manipulation"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144339",
+        "description": "filelock: Read-handle oplock stalls unrelated async tasks on Windows"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144342",
+        "description": "filelock is a platform-independent file lock for Python. Prior to 4.3. ..."
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144350",
+        "description": "filelock: filelock: Unauthorized concurrent access via lock recovery race condition"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144351",
+        "description": "filelock: filelock: Mutual exclusion bypass via improper stale lock recovery"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144352",
+        "description": "filelock: filelock: Mutual exclusion bypass via SQLite lock database manipulation"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144353",
+        "description": "filelock: filelock: Arbitrary file deletion via untrusted database transaction logs"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144381",
+        "description": "filelock: filelock: Denial of Service via improper directory validation in group-writable folders"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144382",
+        "description": "filelock: filelock: Lock bypass via user ID collision in Linux user namespaces"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144383",
+        "description": "filelock: filelock: Loss of mutual exclusion via executor submission errors during lock release"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144384",
+        "description": "filelock: filelock: Concurrent access vulnerability via improper soft lock handling across PID namespaces"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144385",
+        "description": "filelock: filelock: Mutual exclusion bypass via SQLite WAL mode transition"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144386",
+        "description": "filelock: filelock: File corruption via SoftReadWriteLock heartbeat overwrite"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144387",
+        "description": "filelock: filelock: Denial of Service via uncontrolled CPU consumption during lock acquisition"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144388",
+        "description": "filelock: filelock: Unauthorized file access via temporary directory manipulation"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144389",
+        "description": "filelock: filelock: Denial of Service via opportunistic lock on stale lock markers"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144391",
+        "description": "filelock is a platform-independent file lock for Python. Prior to 4.3. ..."
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144392",
+        "description": "filelock: Read-only oplock can hold strict lock acquisition past its timeout"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144393",
+        "description": "filelock: filelock: Concurrent write lock acquisition via insecure directory permissions"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144394",
+        "description": "filelock is a platform-independent file lock for Python. Prior to 4.3. ..."
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144403",
+        "description": "filelock is a platform-independent file lock for Python. Prior to 4.3. ..."
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144404",
+        "description": "filelock is a platform-independent file lock for Python. Prior to 4.3. ..."
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-144405",
+        "description": "filelock is a platform-independent file lock for Python. From 3.13.2 u ..."
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/filelock@4.2.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-126360",
+        "description": "opentelemetry-api: opentelemetry-api: Denial of Service via regular expression backtracking"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/opentelemetry-api@1.45.1",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in opentelemetry-api 1.45.1; the scanner reports a fix in 1.45.2. Not upgraded in the orjson remediation. MEDIUM only; this record does not accept the finding or waive the gate."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-137940",
+        "description": "pillow: pillow: Denial of Service via integer overflow in ImageMath division"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/pillow@13.0.0",
+          "subcomponents": [
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "justification": "Observed on the 2026-12-30 remediation image in pillow 13.0.0. The scanner reports no fixed version. MEDIUM only; this record does not accept the finding or waive the zero HIGH/CRITICAL publication gate."
     }
   ]
 }

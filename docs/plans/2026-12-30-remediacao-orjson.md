@@ -1,6 +1,9 @@
 # Deep Research — Remediação de `orjson`
 
-**Data:** 2026-12-30 · **Estado:** planejado · **Prioridade:** anterior à publicação da imagem
+**Data:** 2026-12-30 · **Estado:** remediação local concluída · **Prioridade:** anterior à publicação da imagem
+
+Evidência: [2026-12-30-orjson-remediation.md](../security/2026-12-30-orjson-remediation.md).
+A remediação não publica nem homologa a imagem.
 
 ## Objetivo e contexto
 
@@ -77,68 +80,69 @@ arrays aninhados, NumPy, troca de chaves e demais falhas relevantes.
 
 ## Etapa 1 — Inventário e seleção da candidata
 
-- [ ] Reusar o inventário e os ensaios preliminares enquanto os insumos
+- [x] Reusar o inventário e os ensaios preliminares enquanto os insumos
   forem os mesmos. Confirmar os imports e usos relevantes no ambiente
   candidato e na imagem, incluindo dependências opcionais exercitadas.
-- [ ] Fixar a combinação escolhida no lock. Confirmar procedência, licença e
+- [x] Fixar a combinação escolhida no lock. Confirmar procedência, licença e
   correções da wheel de `meteorjson` para CPython 3.12 e `linux/amd64`.
   Conferir o pacote do adaptador se a contingência for escolhida.
-- [ ] Registrar a consequência do requisito remanescente de `orjson` no
+- [x] Registrar a consequência do requisito remanescente de `orjson` no
   `uv pip check` ou em consumidores de metadados, como
   `importlib.metadata.version("orjson")`. Corrigir as incompatibilidades
   atribuíveis à mudança ou documentar seu efeito concreto.
 
 ## Etapa 2 — Implementação e compatibilidade
 
-- [ ] Aplicar a combinação escolhida e a exclusão compatível com o
+- [x] Aplicar a combinação escolhida e a exclusão compatível com o
   `uv 0.9.30`. Confirmar que o ambiente de desenvolvimento e os dois
   `uv sync` do Dockerfile usam o mesmo lock e que o pacote original está
   ausente dos estágios relevantes. Preservar as bases pinadas, a normalização
   e os controles existentes.
-- [ ] Revisar a instalação direta de desenvolvimento com
+- [x] Revisar a instalação direta de desenvolvimento com
   `uv tool install --from .`, documentada no [README](../../README.md).
   Esse comando resolve dependências em um ambiente próprio e pode
   reinstalar `orjson`. Validar esse caminho ou orientar o uso de
   `uv sync --locked` e do executável do ambiente do projeto.
   [Comportamento do `uv tool install`](https://github.com/astral-sh/uv/issues/17636).
-- [ ] Após qualquer `uv sync`, executar
+- [x] Após qualquer `uv sync`, executar
   `uv run python scripts/patch_gpt_researcher.py`, conforme as instruções do
   projeto. Preservar também os patches e verificações de cancelamento aplicados
   pelo Dockerfile. Não mover pesquisas para o processo principal.
-- [ ] Confirmar no ambiente local e na imagem a ausência da distribuição e
+- [x] Confirmar no ambiente local e na imagem a ausência da distribuição e
   dos binários originais. Em processos novos do servidor e do worker,
   confirmar que a migração direta funciona com `meteorjson` e sem
   `import orjson`. Na contingência, confirmar que `import orjson` resolve
   para `meteorjson` nos pontos de entrada reais, com o hook carregado.
-- [ ] Exercitar os usos e opções relevantes das dependências, inclusive
+- [x] Exercitar os usos e opções relevantes das dependências, inclusive
   serialização e desserialização, tipos, erros e APIs especiais em uso.
   Acrescentar testes de regressão quando cobrirem uma mudança concreta
   no contrato de serialização ou na resolução de imports. Usar fixtures
   locais e dados sintéticos.
-- [ ] Se nenhuma variante qualificar, registrar a evidência e investigar
+- [x] Se nenhuma variante qualificar, registrar a evidência e investigar
   alternativas mantidas, como `json` quando compatível, ou uma correção
-  pontual nas dependências. Preservar scanners e gates.
+  pontual nas dependências. Preservar scanners e gates. A migração direta
+  qualificou; a contingência não foi usada.
 
 ## Etapa 3 — Qualificação da remediação
 
-- [ ] Executar `uv run pytest -q`, `uv run --with ruff ruff check .` e
+- [x] Executar `uv run pytest -q`, `uv run --with ruff ruff check .` e
   `uv run --with ruff ruff format --check .`. Verificar que a cobertura mínima
   continua sendo aplicada pelo comando canônico.
-- [ ] Construir candidata `linux/amd64` identificada pelo SHA e image ID e
+- [x] Construir candidata `linux/amd64` identificada pelo SHA e image ID e
   executar os probes Docker pertinentes à mudança: conformance stdio e smoke
   direto de release com fixture, incluindo pesquisa, relatório, contexto e
   fontes. Exercitar os caminhos que usam as dependências HTTP atualizadas
   quando a migração direta for escolhida. Usar os probes existentes de
   timeout/cancelamento se a alteração afetar inicialização ou comportamento
   dos workers. Usar segredos sintéticos. Provedor real exige opt-in de Bill.
-- [ ] Executar scan de vulnerabilidades de OS e bibliotecas incluindo achados
+- [x] Executar scan de vulnerabilidades de OS e bibliotecas incluindo achados
   sem correção. Registrar versão do Trivy e data do banco, SHA de origem,
   image ID, comando e relatório. Confirmar os CVEs de `orjson` e a distribuição
   original ausentes. Incluir as novas dependências HTTP na avaliação e
   tratar todos os HIGH/CRITICAL restantes. Se não houver correção disponível,
   apresentar os achados e alternativas a Bill, mantendo o gate. Executar o
   gate de publicação no próprio artefato de release.
-- [ ] Avaliar os IDs ainda não registrados no VEX da CI com base no scan
+- [x] Avaliar os IDs ainda não registrados no VEX da CI com base no scan
   vigente e registrar decisões fundamentadas quando cabíveis. O verificador
   `scripts/check_trivy_findings.py` compara IDs em todas as severidades; ele
   não valida status nem vínculo com imagem. Preservar o controle existente e
@@ -147,19 +151,22 @@ arrays aninhados, NumPy, troca de chaves e demais falhas relevantes.
   o SHA exato no remoto canônico, quando a publicação for retomada. Investigar
   a falha anterior de inicialização do job Docker com os logs disponíveis;
   não presumir sua causa. Reusar provas válidas quando seus insumos não mudarem.
+  Os logs desse job não estavam disponíveis localmente; a causa não foi
+  presumida. O resultado remoto continua pendente da retomada da publicação.
 
 ## Etapa 4 — Encerramento e retorno à publicação
 
-- [ ] Registrar uma evidência concisa da implementação, versões, testes, scan,
+- [x] Registrar uma evidência concisa da implementação, versões, testes, scan,
   limitações e caminho de migração futura; manter este plano como referência da
   decisão e vincular a evidência sem duplicar o relatório completo.
-- [ ] Confirmar que a candidata não contém o `orjson` vulnerável, que a
+- [x] Confirmar que a candidata não contém o `orjson` vulnerável, que a
   compatibilidade foi comprovada nos caminhos exercitados e que o scan e os
   testes aplicáveis passaram. Documentar riscos ou bloqueios ainda abertos.
-- [ ] Retornar ao [plano de distribuição](2026-12-28-distribuicao-docker-hub-e-catalogo.md#etapa-2--candidata-e-publicação-por-tag)
+- [x] Retornar ao [plano de distribuição](2026-12-28-distribuicao-docker-hub-e-catalogo.md#etapa-2--candidata-e-publicação-por-tag)
   para fechar o SHA limpo, a CI, o registry, as tags e os gates do próprio
   artefato de release. Não considerar a remediação, por si só, publicação ou
-  homologação da imagem.
+  homologação da imagem. O retorno aponta a evidência; as tarefas de
+  publicação permanecem abertas.
 - [ ] Acompanhar a remoção do requisito de `orjson` nos metadados upstream
   do GPT Researcher. Retirar a exclusão do `uv` quando a dependência deixar
   de ser exigida e verificar a resolução pelos caminhos de instalação.

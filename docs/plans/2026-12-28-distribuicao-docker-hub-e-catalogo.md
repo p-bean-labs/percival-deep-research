@@ -205,11 +205,12 @@ próprias verificações de produto do Deep Research.
 
 ### Prioridade — remediação antes da publicação
 
-Executar primeiro o [plano de remediação de `orjson`](2026-12-30-remediacao-orjson.md).
-A candidata usará `meteorjson` com compatibilidade para imports como solução
-transitória, condicionada à comprovação de segurança e funcionamento. Depois
-retomar esta etapa no SHA qualificado, mantendo o gate de zero HIGH/CRITICAL.
-A remediação não substitui as verificações de CI, registry e release abaixo.
+A [remediação de `orjson`](2026-12-30-remediacao-orjson.md) concluiu localmente
+a migração direta para `meteorjson`, sem o adaptador de importação. A
+[evidência](../security/2026-12-30-orjson-remediation.md) registra o SHA, o
+image ID e o scan. Ela não fecha esta etapa: a CI do remoto, o registry, as
+tags e os gates do artefato de release continuam pendentes, com o gate de
+zero HIGH/CRITICAL preservado.
 
 ### Preparação parcial — 2026-12-30
 
