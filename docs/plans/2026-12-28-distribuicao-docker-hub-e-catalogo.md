@@ -114,7 +114,7 @@ próprias verificações de produto do Deep Research.
   Entregar ao Plano 18 os limites de memória e processos e o prazo de
   parada comprovados. Declarar no YAML apenas campos aceitos pelo
   contrato do gestor.
-- [ ] **Pipeline e lifecycle.** Reusar os probes para comprovar
+- [x] **Pipeline e lifecycle.** Reusar os probes para comprovar
   `initialize`, `tools/list`, busca rápida, pesquisa aprofundada até
   `research_id`, contexto, fontes e relatório em fixture. Preservar os
   envelopes ou avisos de conteúdo externo nos caminhos correspondentes.
@@ -150,6 +150,17 @@ próprias verificações de produto do Deep Research.
   recurso em cache, em rede interna com SearX, páginas e inferência
   sintéticos. O servidor de inferência exige o segredo do bind individual.
   A receita não montou logs nem reports; não houve porta publicada nem TTY.
+  O smoke foi reexecutado com os nomes exatos das cinco ferramentas e
+  verificou os avisos de conteúdo externo na busca rápida, no contexto
+  incluído na pesquisa, nos getters de contexto e fontes e no recurso
+  em cache. O relatório sintético foi entregue em Markdown.
+- O [probe de conformidade](../../scripts/docker-ci-conformance.py) passou
+  na mesma imagem, com UID 1000 e rede `none`: handshake, descoberta,
+  stdout JSON-RPC e saída com código 0 após EOF. Esse ensaio usa chave
+  sintética no ambiente; a prova do segredo por arquivo é a do smoke direto.
+  O [probe via broker](../../scripts/pipeline_probe.py) permanece disponível
+  para a investigação de transporte e a integração pelo Plano 18; essas
+  verificações gerenciadas não foram executadas nesta task.
 - A suíte Python passou com 466 testes, 3 skips e cobertura de 89,10%; os
   testes cobrem os backends, falha de relatório e coleta do worker cancelado.
   O probe anterior de timeout, na imagem anterior à validação adicional de

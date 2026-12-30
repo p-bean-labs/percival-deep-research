@@ -36,22 +36,34 @@ async def exercise(command, container=None):
         ) as client:
             init = await client.initialize()
             tools = {tool.name for tool in (await client.list_tools()).tools}
-            assert len(tools) == 5, tools
+            assert tools == {
+                "research_quick_search",
+                "research_deep",
+                "research_get_context",
+                "research_get_sources",
+                "research_write_report",
+            }, tools
             quick = await client.call_tool("research_quick_search", {"query": "fixture search"})
-            assert not quick.isError and "SECURITY WARNING" in quick.content[0].text
-            deep = await client.call_tool("research_deep", {"query": "fixture research"})
+            assert not quick.isError and quick.content[0].text.startswith("[SECURITY WARNING:")
+            assert "fixture:8765/source" in quick.content[0].text
+            deep = await client.call_tool(
+                "research_deep", {"query": "fixture research", "include_context": True}
+            )
             assert not deep.isError, deep
             text = deep.content[0].text
             assert "research_id: " in text, text
+            assert "[SECURITY WARNING:" in text
             research_id = text.split("research_id: ")[1].splitlines()[0]
             context = await client.call_tool("research_get_context", {"research_id": research_id})
             sources = await client.call_tool("research_get_sources", {"research_id": research_id})
             report = await client.call_tool("research_write_report", {"research_id": research_id})
-            assert not context.isError and "SECURITY WARNING" in context.content[0].text
-            assert not sources.isError and "source_count: 1" in sources.content[0].text
+            assert not context.isError and context.content[0].text.startswith("[SECURITY WARNING:")
+            assert not sources.isError and sources.content[0].text.startswith("[SECURITY WARNING:")
+            assert "source_count: 1" in sources.content[0].text
+            assert "fixture:8765/source" in sources.content[0].text
             assert not report.isError and "# Fixture report" in report.content[0].text
             resource = await client.read_resource("research://fixture%20research")
-            assert "SECURITY WARNING" in resource.contents[0].text
+            assert resource.contents[0].text.startswith("[SECURITY WARNING:")
             if container:
                 await measure(client, container, research_id)
             print(
