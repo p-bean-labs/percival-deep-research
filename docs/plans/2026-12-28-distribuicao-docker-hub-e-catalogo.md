@@ -312,12 +312,15 @@ publicação e verificação reais, quando os bloqueios forem resolvidos.
   repositório privado, resposta inconclusiva, 404 sem `MANIFEST_UNKNOWN`,
   credenciais rejeitadas) e a execução do guard contra o Docker Hub real.
   O caller foi repinado para o SHA acima.
-- [ ] Ação do operador: criar `pbeanlabs/percival-deep-research` como
-  **público** e habilitar `immutable_tags_settings` com a regra `.*`, no
-  mesmo padrão de `pbeanlabs/percival-khan-calendar`. Sem isso o guard
-  aborta a release com "does not exist; create the repository as public
-  before publishing"; e o primeiro push criaria o repositório privado, o
-  que quebraria o pull anônimo do job `verify`.
+- [x] Criar `pbeanlabs/percival-deep-research` como **público** e habilitar
+  `immutable_tags_settings` com a regra `.*`, no mesmo padrão de
+  `pbeanlabs/percival-khan-calendar`. Em 2026-12-30, o repositório foi criado
+  no Docker Hub e a proteção ativada. Consultas autenticada e anônima
+  retornaram HTTP 200, `is_private: false` e
+  `immutable_tags_settings: {enabled: true, rules: [".*"]}`; a conta
+  autenticada confirmou permissões de leitura, escrita e administração.
+  Isso substitui a limitação de acesso administrativo registrada na sondagem
+  anterior. O guard permanece como segunda camada; nenhuma imagem foi publicada.
 - [x] Cadastrar `DOCKERHUB_USERNAME` e `DOCKERHUB_TOKEN` em **Repository
   secrets** do Deep Research, com a conta `pbeanlabs` e o token adotado no
   AgentMail. Os secrets já cadastrados no environment `release` não são
