@@ -1,6 +1,6 @@
 # Deep Research — Qualificar a imagem oficial e integrar ao Percival
 
-**Data** 2026-12-28 · **Revisão** 2026-12-30 · **Estado** etapa 2 publicada · **Primeiro alvo** `linux/amd64`
+**Data** 2026-12-28 · **Revisão** 2026-12-30 · **Estado** etapa 3 homologada · **Primeiro alvo** `linux/amd64`
 
 A entrega de origem é uma imagem oficial no Docker Hub, homologada por
 digest, com ficha e metadados candidatos para a fase 1 do Plano 18.
@@ -399,29 +399,64 @@ publicação e verificação reais, quando os bloqueios forem resolvidos.
 
 ## Etapa 3 — Homologar a origem e entregar a ficha
 
-- [ ] Homologar o perfil direto da etapa 1 sobre o mesmo digest do job
-  `verify`. Reusar a evidência desse job quando cobrir a combinação de
-  Engine e perfil requerida. Para as lacunas, usar a fixture descartável
-  Linux Engine 29.10.1 do Percival, sem cache e com `DOCKER_CONFIG` vazio.
-  Adquirir por `repo:tag@sha256:…` em `linux/amd64` e executar a receita
-  diretamente no Engine. Registrar versão e armazenamento do Engine,
-  digest do manifesto e identidade da configuração da imagem em campos
-  próprios, pois a apresentação de `.Id` pode variar conforme o store.
-- [ ] Registrar uma ficha canônica neste repositório com ID
-  `pblabs.percival-deep-research`, identidade MCP
-  `io.github.p-bean-labs/percival-deep-research`, publisher, licença,
-  origem, SHA, versão, tag Git e links dos runs. Incluir repositório OCI,
-  tag, digest de registry, digest de plataforma, image ID, plataforma,
-  atestação e evidências sanitizadas vinculadas ao artefato. Registrar
-  receita comprovada, cinco ferramentas, um recurso e quatro prompts,
-  mounts, rede, referências de segredo, limites, orçamento do worker,
-  prazo de parada e evidência de lifecycle. Distinguir a identidade de
-  distribuição do nome anunciado pelo FastMCP (`percival_deep_research`).
-  Indicar o digest anterior utilizável ou a condição de primeira release
-  oficial.
-- [ ] Entregar a referência à ficha à fase 1 do Plano 18 e usar os
-  metadados da etapa 4 para fechar a conferência. O Plano 18 verifica o
-  broker e o lifecycle gerenciado e repassa o pin ao Plano 19.
+- [x] O job `verify` cobriu o pull anônimo pelo digest e o smoke, mas não
+  o perfil direto completo nem a versão do Engine, então a prova foi refeita
+  localmente. Em 2026-12-30, uma fixture Docker-in-Docker descartável com
+  Engine Linux **29.10.1**, `linux/amd64`, armazenamento `overlay2` criado
+  vazio e cliente Docker sem credenciais adquiriu anonimamente
+  `docker.io/pbeanlabs/percival-deep-research:3.1.2@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd`
+  e executou a receita direta. O digest do registry e o manifesto da
+  plataforma são esse mesmo valor, porque o registry devolve um manifesto v2
+  único; o digest da configuração é
+  `sha256:5c00aa78c75c1341b0446f33254f7689db2315a0f98224e84030e14d308f5607`
+  e o Engine deste armazenamento representou o `.Id` como o digest do
+  manifesto. Os três campos estão separados na ficha.
+- [x] A [ficha de origem](ficha-percival-deep-research-3.1.2.md) registra
+  ID `pblabs.percival-deep-research`, identidade MCP
+  `io.github.p-bean-labs/percival-deep-research`, publicador, licença MIT,
+  origem, SHA, versão, tag Git, runs, repositório e tag OCI, digests,
+  plataforma, atestação e evidências sanitizadas. A receita comprovada
+  traz cinco ferramentas, um recurso `research://{topic}` e quatro prompts,
+  o bind individual do segredo, a rede, os limites observados, o orçamento
+  de 90 s por worker e a evidência de lifecycle. A identidade de
+  distribuição fica distinta do nome `percival_deep_research` anunciado pelo
+  FastMCP. Retorno: primeira release oficial publicada neste repositório do
+  Hub, sem digest anterior; a `v3.1.1` segue sem imagem.
+- [x] A referência da ficha foi entregue à fase 1 do Plano 18, ao lado das
+  fichas do Khan Calendar e do Notes. A conferência com o draft do índice
+  encontrou versão `3.0.1` desatualizada e `server.json` ausente; o ajuste
+  é trabalho da etapa 4, que ainda deve reconciliar os metadados antes de
+  fechar a conferência. O Plano 18 verifica o broker e o lifecycle
+  gerenciado e repassa o pin ao Plano 19.
+
+### Resultado da etapa 3 — 2026-12-30
+
+A [ficha de origem 3.1.2](ficha-percival-deep-research-3.1.2.md) é o
+registro canônico do pin, do perfil, do contrato, dos limites e do
+lifecycle. As provas do Engine descartável estão sanitizadas em
+[evidências 3.1.2](evidencias/percival-deep-research-3.1.2/), com hashes.
+
+No digest publicado e no mesmo Engine, o perfil direto passou: identidade
+OCI, `initialize`, cinco ferramentas, quatro prompts, recurso em cache,
+busca rápida, pesquisa, fontes, contexto, relatório, conformidade stdio com
+UID 1000 e rede `none`, e os avisos de conteúdo externo nos caminhos de
+leitura. Sete chamadas concorrentes sob teto de 2 GiB e 256 processos
+atingiram pico de 918,9 MiB e 76 processos; `docker stop -t 10` encerrou em
+0,272 s com saída 143 e sem OOM.
+
+No lifecycle: startup sem configuração recusado com saída 1, rejeição 401
+sanitizada, timeout de 12 s encerrado em 12,059 s com o worker coletado,
+cancelamento MCP, sessão do relatório preservada após falha e nova chamada
+iniciando trabalho; a fila esperou 30,012 s. EOF fechou com saída 0,
+SIGTERM encerrou em 0,163 s com saída 143 e SIGINT deixou o contêiner no ar
+por 12,058 s, como na etapa 1. A parada deve ser ancorada em SIGTERM.
+
+Os artefatos do run não foram baixados: a API exige autenticação e os logs
+exigem administrador. A lacuna e os IDs estão registrados, sem inventar
+`release-record.json` nem `verify-record.json`. A data do banco Trivy do
+job `publish` continua desconhecida; o scan complementar do mesmo digest
+com Trivy 0.76.1 e banco v2 de 2026-12-30 19:15:57 UTC não achou
+HIGH/CRITICAL nem segredo e é evidência própria.
 
 ## Etapa 4 — Reconciliar os metadados candidatos
 

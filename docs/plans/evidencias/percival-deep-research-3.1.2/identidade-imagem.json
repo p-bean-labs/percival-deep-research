@@ -1,0 +1,87 @@
+{
+  "acquisition_reference": "docker.io/pbeanlabs/percival-deep-research:3.1.2@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd",
+  "announcement": {
+    "fastmcp_server_name": "percival_deep_research",
+    "protocol_version": "2025-11-25",
+    "server_version": "3.1.2"
+  },
+  "distribution_identity": {
+    "mcp_identity": "io.github.p-bean-labs/percival-deep-research",
+    "stable_id": "pblabs.percival-deep-research"
+  },
+  "engine": {
+    "arch": "amd64",
+    "docker_config_credentials": 0,
+    "driver": "overlayfs",
+    "images_in_store_before_pull": 0,
+    "os": "linux",
+    "server_version": "29.10.1",
+    "storage_root": "/var/lib/docker",
+    "fixture": "docker:29.10.1-dind em container privilegiado, socket próprio, armazenamento criado vazio, removida ao fim da prova"
+  },
+  "image": {
+    "architecture": "amd64",
+    "config_digest": "sha256:5c00aa78c75c1341b0446f33254f7689db2315a0f98224e84030e14d308f5607",
+    "entrypoint": [
+      "percival-deep-research"
+    ],
+    "exposed_ports": {
+      "8000/tcp": {}
+    },
+    "engine_reported_id": "sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd",
+    "engine_reported_id_note": "Neste armazenamento o Engine representa o ID como o digest do manifesto, porque o registry devolve um manifesto v2 único e não um índice. Não substitui o digest da configuração.",
+    "manifest_digest": "sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd",
+    "manifest_media_type": "application/vnd.docker.distribution.manifest.v2+json",
+    "manifest_size_bytes": 1578,
+    "os": "linux",
+    "platform_manifest_digest": "sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd",
+    "platform_manifest_digest_note": "Igual ao digest do manifesto: o registry devolve um único manifesto linux/amd64, sem índice de plataforma.",
+    "repo_digests": [
+      "pbeanlabs/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
+    ],
+    "repository": "docker.io/pbeanlabs/percival-deep-research",
+    "size_bytes": 1474151360,
+    "tag": "3.1.2",
+    "user": "percival",
+    "working_dir": "/app"
+  },
+  "labels": {
+    "io.modelcontextprotocol.server.name": "percival-deep-research",
+    "io.percival.gpt-researcher.patch": "query-processing-future-annotations",
+    "io.percival.gpt-researcher.version": "0.16.0",
+    "org.opencontainers.image.description": "Multi-source web research and report generation MCP server, optimized for the Nanobot agent ecosystem.",
+    "org.opencontainers.image.documentation": "https://github.com/p-bean-labs/percival-deep-research/blob/main/README.md",
+    "org.opencontainers.image.licenses": "MIT",
+    "org.opencontainers.image.revision": "b56612170b22d4d41168bb3304be1436685cd49f",
+    "org.opencontainers.image.source": "https://github.com/p-bean-labs/percival-deep-research",
+    "org.opencontainers.image.title": "percival-deep-research",
+    "org.opencontainers.image.vendor": "Positronic Bean Labs",
+    "org.opencontainers.image.version": "3.1.2"
+  },
+  "mcp_surface": {
+    "prompts": [
+      "research_health_diagnose",
+      "research_query",
+      "research_quick_brief",
+      "research_synthesis"
+    ],
+    "resource_templates": [
+      "research://{topic}"
+    ],
+    "resources": [],
+    "tools": [
+      "research_deep",
+      "research_get_context",
+      "research_get_sources",
+      "research_quick_search",
+      "research_write_report"
+    ]
+  },
+  "origin": {
+    "commit": "b56612170b22d4d41168bb3304be1436685cd49f",
+    "git_tag": "v3.1.2",
+    "repository": "https://github.com/p-bean-labs/percival-deep-research",
+    "version": "3.1.2"
+  },
+  "recorded_at": "2026-12-30T23:13:27Z"
+}

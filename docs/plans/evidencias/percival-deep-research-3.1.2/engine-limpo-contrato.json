@@ -1,0 +1,22 @@
+{
+  "server_name": "percival_deep_research",
+  "server_version": "3.1.2",
+  "protocol_version": "2025-11-25",
+  "tools": [
+    "research_deep",
+    "research_get_context",
+    "research_get_sources",
+    "research_quick_search",
+    "research_write_report"
+  ],
+  "prompts": [
+    "research_health_diagnose",
+    "research_query",
+    "research_quick_brief",
+    "research_synthesis"
+  ],
+  "resources": [],
+  "resource_templates": [
+    "research://{topic}"
+  ]
+}

@@ -1,0 +1,48 @@
+# Engine descartável usado na homologação da origem
+# data_utc=2026-12-30T23:13:37Z
+
+$ docker version
+Client:
+ Version:           29.10.1
+ API version:       1.57
+ Go version:        go1.27.4-X:nodwarf5
+ Git commit:        c48360f51c
+ Built:             Wed Nov 25 15:08:58 2026
+ OS/Arch:           linux/amd64
+ Context:           pdr-disposable
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.10.1
+  API version:      1.57 (minimum version 1.40)
+  Go version:       go1.27.4
+  Git commit:       54cd494
+  Built:            Tue Nov 24 19:46:39 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c6
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+
+$ docker info (armazenamento e contagem de imagens)
+driver=overlayfs root=/var/lib/docker images=1 containers=0 server=29.10.1 os=Alpine Linux v3.25 (containerized) kernel=7.3.10-6-omarchy
+
+# Configuração do cliente Docker: sem credenciais
+$ cat $DOCKER_CONFIG/config.json
+{
+	"auths": {},
+	"currentContext": "pdr-disposable"
+}
+# sem auths e sem credsStore; o único contexto aponta para o socket do Engine descartável
+auths = {}
+credsStore = None
+currentContext = pdr-disposable
+
+# Fixture: docker:29.10.1-dind em container privilegiado, socket próprio,
+# sem cache de imagens (armazenamento overlay2 criado vazio), removida ao fim da prova.
+# registro_do_fixture=container 'pdr-fixture-probe'; socket=/home/bill/.cache/percival-pdr-fixture/engine/docker.sock

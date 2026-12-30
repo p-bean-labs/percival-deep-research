@@ -1,0 +1,29 @@
+# Aquisição anônima no Engine descartável
+# data_utc=2026-12-30T23:13:27Z
+# reference=docker.io/pbeanlabs/percival-deep-research:3.1.2@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd
+# engine=29.10.1 driver=overlayfs arch=amd64
+# storage_root=/var/lib/docker
+# imagens_antes_do_pull=1
+# docker_config_credenciais=0 (config.json sem auths; contexto local para o socket descartável)
+
+$ docker pull docker.io/pbeanlabs/percival-deep-research:3.1.2@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd
+docker.io/pbeanlabs/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd: Pulling from pbeanlabs/percival-deep-research
+Digest: sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd
+Status: Image is up to date for pbeanlabs/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd
+docker.io/pbeanlabs/percival-deep-research:3.1.2@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd
+
+$ docker image inspect --format <identidade>
+Id=sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd
+RepoDigests=pbeanlabs/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd
+Architecture=amd64 Os=linux
+User=percival
+Entrypoint=["percival-deep-research"]
+WorkingDir=/app
+ExposedPorts={"8000/tcp":{}}
+Size=1474151360
+Labels={"io.modelcontextprotocol.server.name":"percival-deep-research","io.percival.gpt-researcher.patch":"query-processing-future-annotations","io.percival.gpt-researcher.version":"0.16.0","org.opencontainers.image.description":"Multi-source web research and report generation MCP server, optimized for the Nanobot agent ecosystem.","org.opencontainers.image.documentation":"https://github.com/p-bean-labs/percival-deep-research/blob/main/README.md","org.opencontainers.image.licenses":"MIT","org.opencontainers.image.revision":"b56612170b22d4d41168bb3304be1436685cd49f","org.opencontainers.image.source":"https://github.com/p-bean-labs/percival-deep-research","org.opencontainers.image.title":"percival-deep-research","org.opencontainers.image.vendor":"Positronic Bean Labs","org.opencontainers.image.version":"3.1.2"}
+
+$ docker images --digests
+pbeanlabs/percival-deep-research <none> sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd a5bc2bcbb1f8
+
+# imagens_depois_do_pull=1

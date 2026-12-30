@@ -70,6 +70,19 @@ SIGTERM, not proof of graceful completion or a shutdown hook. EOF, SIGINT,
 timeout and cancellation remain separate lifecycle qualifications. The image
 is local and is not the release digest.
 
+The same direct profile was qualified on the published digest
+`sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd`
+(`3.1.2`), in a disposable Docker-in-Docker Engine 29.10.1 `linux/amd64`
+with an empty `overlay2` store and no Docker credentials. Seven concurrent
+calls under the same 2 GiB and 256-task limits peaked at 918.9 MiB and 76
+tasks; `docker stop -t 10` returned in 0.272 s with exit 143 and no
+OOM-kill. EOF closed with exit 0, SIGTERM returned in 0.163 s with exit 143,
+and SIGINT left the container running for the 12 s observed. The broker's
+1024 MiB default is above this peak and below the 1.150 GiB observed on the
+earlier local image, so Plano 18 still has to reconcile broker policy
+against both figures. Details are in the
+[origin card](plans/ficha-percival-deep-research-3.1.2.md).
+
 The Percival broker currently defaults to a 1024 MiB ceiling, below the
 sampled usage in this scenario; a declared resource requirement cannot raise
 that ceiling. Plano 18 must reconcile broker policy and expected concurrency,

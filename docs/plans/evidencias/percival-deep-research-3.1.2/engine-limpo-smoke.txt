@@ -1,0 +1,49 @@
+# Provas de execução no Engine descartável, digest publicado
+# referencia=docker.io/pbeanlabs/percival-deep-research:3.1.2@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd
+
+## Probe de pipeline direto (initialize, tools/list, busca rápida, pesquisa, fontes, contexto, relatório, recurso em cache)
+rc=0 start=2026-12-30T23:06:37Z end=2026-12-30T23:07:05Z
+  2026-12-30 23:06:44.950 | INFO     | server:run_server:119 - Starting GPT Researcher MCP Server v3.1.2 with transport: stdio
+  2026-12-30 23:06:44.950 | INFO     | server:run_server:124 - STDIO transport (compatible with Nanobot and Claude Desktop)
+  2026-12-30 23:06:46.937 | INFO     | percival_research.tools.quick_search:_do_quick_search:76 - [crl-b8fbbb3a] Quick search complete
+  2026-12-30 23:06:46.943 | INFO     | percival_research.research_worker_client:_run_worker:90 - worker=fd89f756d167 pid=22 operation=research timeout_s=90 started
+  2026-12-30 23:06:55.101 | INFO     | percival_research.research_worker_client:_run_worker:132 - worker=fd89f756d167 pid=22 operation=research outcome=completed last_stage=complete reaped=True
+  2026-12-30 23:06:55.110 | INFO     | percival_research.tools.deep_research:_do_deep_research:178 - [crl-83787379] Research complete. ID: 617895e2-6fb3-4df4-a76d-acaa8e3ff64f
+  2026-12-30 23:06:55.120 | INFO     | percival_research.research_worker_client:_run_worker:90 - worker=6faa5d75b880 pid=39 operation=report timeout_s=90 started
+  2026-12-30 23:07:03.448 | INFO     | percival_research.research_worker_client:_run_worker:132 - worker=6faa5d75b880 pid=39 operation=report outcome=completed last_stage=complete reaped=True
+  {"version": "3.1.2", "tools": 5, "pipeline": "passed"}
+
+## Probe de conformidade stdio (rede none, UID 1000, segredo por arquivo)
+rc=0
+  stdio MCP conformance passed: initialize + tools/list (5 tools)
+
+## Probe de medição (7 chamadas concorrentes, 2 GiB, pids 256)
+rc=0 start=2026-12-30T23:07:28Z end=2026-12-30T23:08:06Z
+  amostras: 6 | chamadas_concorrentes: 7
+  pico_memoria: 918.9MiB | pico_pids: 76
+  stop_segundos: 0.272 | rc: 0 | exit_code: 143 | oom_killed: False
+  {"version": "3.1.2", "tools": 5, "pipeline": "passed"}
+
+## Superfície MCP anunciada pelo digest publicado
+  {
+    "server_name": "percival_deep_research",
+    "server_version": "3.1.2",
+    "protocol_version": "2025-11-25",
+    "tools": [
+      "research_deep",
+      "research_get_context",
+      "research_get_sources",
+      "research_quick_search",
+      "research_write_report"
+    ],
+    "prompts": [
+      "research_health_diagnose",
+      "research_query",
+      "research_quick_brief",
+      "research_synthesis"
+    ],
+    "resources": [],
+    "resource_templates": [
+      "research://{topic}"
+    ]
+  }

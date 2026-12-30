@@ -1,0 +1,15 @@
+container=/dr-probe-4292d1035754
+Image=sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd
+ConfigUser=1000:1000
+ReadonlyRootfs=true
+Init=true
+CapDrop=["ALL"]
+SecurityOpt=["no-new-privileges"]
+PidsLimit=256
+Memory=2147483648
+Tmpfs={"/tmp":"size=64m,noexec,nosuid,nodev"}
+Mounts=[{"Type":"bind","Source":"/home/bill/.cache/percival-pdr-fixture/work/dr-probe-v12js6rc/key","Target":"/app/.secrets/inference_api_key","ReadOnly":true}]
+Networks={"dr-fixture-4292d1035754":{"IPAMConfig":null,"Links":null,"Aliases":null,"DriverOpts":null,"GwPriority":0,"NetworkID":"2a8df798e34976232ef2a3bde41afaa4822579c584bb8ed977cb72f7279dab22","EndpointID":"aad9f72bc9ebb18c0c4dbe107ff464f917ba44c08de2670833614504bd76bc5f","Gateway":"","IPAddress":"172.19.0.3","MacAddress":"66:fc:31:59:26:3b","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["dr-probe-4292d1035754","b87e612f60aa"]}}
+PortBindings={}
+ExposedPorts={"8000/tcp":{}}
+StartedAt=2026-12-30T23:08:17.783235891Z

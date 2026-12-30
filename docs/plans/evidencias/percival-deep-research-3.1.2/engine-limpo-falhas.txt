@@ -1,0 +1,5 @@
+{"missing_configuration_exit": 1}
+{"timeout_seconds": 12.059, "cancellation_reaped": true, "provider_rejection": 401, "report_session_preserved": true, "recovery_new_work": true}
+{"queue_wait_seconds": 30.012, "worker_timeout_seconds": 60, "recovery_new_work": true}
+{"signal": "SIGTERM", "elapsed_seconds": 0.163, "running": false, "exit_code": 143}
+{"signal": "SIGINT", "elapsed_seconds": 12.058, "running": true, "exit_code": null}
