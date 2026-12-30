@@ -126,7 +126,7 @@ próprias verificações de produto do Deep Research.
   de segredo e sem checkout irmão. Reusar o probe atual de broker na
   investigação de transporte e na integração do Plano 18, conforme o
   perfil exercitado.
-- [ ] **Falhas, tempo e parada.** Verificar ausência de configuração,
+- [x] **Falhas, tempo e parada.** Verificar ausência de configuração,
   rejeição sanitizada do provedor, timeout e cancelamento com coleta do
   worker, e recuperação com nova chamada que inicia trabalho. Em falha
   no relatório, conferir que a sessão anterior continua disponível.
@@ -136,12 +136,10 @@ próprias verificações de produto do Deep Research.
   wrapper e 190 s na leitura HTTP a conferir no Plano 18. A busca rápida
   roda no processo principal e tem orçamento próprio de rede. Registrar
   EOF, SIGTERM e SIGINT conforme observados. Verificar diagnósticos com
-  valores sintéticos em falhas, pois o servidor ainda registra exceções
-  completas via `handle_exception` e a busca rápida registra a consulta
-  diretamente. Corrigir os caminhos que exponham credenciais ou corpos
+  valores sintéticos em falhas. Corrigir os caminhos que exponham credenciais ou corpos
   sensíveis. Ensaio com provedor real depende de opt-in específico.
 
-### Evidência local parcial — 2026-12-30
+### Evidência local — 2026-12-30
 
 - A imagem local `percival-deep-research:stage1-local` com ID
   `sha256:1839281630106f0deb7dcfeefad45faf2af98e895595beabdc93a69b9950bc45`
@@ -170,9 +168,31 @@ próprias verificações de produto do Deep Research.
   O draft do índice foi corrigido no commit `64d7ca4`. O teto padrão de
   1 GiB do broker fica abaixo do pico observado e requer reconciliação no
   Plano 18; a medição não homologa o runtime gerenciado.
-- Permanecem pendentes: SIGINT, saturação da fila, falhas e recuperação com
-  nova pesquisa no perfil Docker direto. Isso não encerra a etapa 1. O ensaio de timeout usa rede host e
-  chave sintética literal; repetir no perfil direto para vinculá-lo à receita.
+- O [probe de falhas](../../scripts/docker_failure_lifecycle_probe.py), na
+  mesma imagem, rede bridge interna e segredo sintético por arquivo,
+  confirmou startup recusado sem configuração, rejeição HTTP 401 sanitizada,
+  timeout em 12,045 s com limite de 12 s e cancelamento MCP; ambos coletaram
+  o worker. Após as falhas, uma nova pesquisa iniciou e terminou. A falha
+  de relatório foi sanitizada, preservou a sessão e permitiu novo relatório.
+  Consulta, chave e corpo de erro sintéticos não apareceram nos diagnósticos.
+  Com concorrência configurada em 1, uma busca rápida esperou 30,009 s e
+  recebeu ocupação enquanto a pesquisa ainda corria com limite de 60 s;
+  após cancelamento e coleta, outra pesquisa completou.
+- Na mesma receita, o probe de conformidade observou EOF com saída 0;
+  SIGTERM em repouso terminou em 0,159 s com saída 143, e SIGINT deixou o
+  contêiner ativo durante os 12 s observados. Sob carga, o ensaio anterior
+  de `docker stop -t 10` terminou em 0,351 s com saída 143. Não se infere
+  conclusão graciosa nem execução de hook. O comportamento dos sinais no
+  gestor ainda deve ser qualificado no Plano 18.
+- Orçamento de referência: até 30 s de admissão mais 90 s por worker e até
+  5 s para coleta após timeout/cancelamento deixam 25 s dos 150 s do broker
+  para criação de processo, comunicação e serialização; o wrapper de 180 s
+  e a leitura HTTP de 190 s ficam acima. A criação do subprocesso ocorre
+  antes do relógio de 90 s e não tem limite próprio; logo essa margem é um
+  orçamento, não uma garantia de prazo fim a fim. A busca rápida tem limite
+  de fila e orçamentos de rede próprios. O broker também serializa acesso e
+  inclui sua própria espera no prazo de 150 s. Confirmar a composição real
+  pelo gestor no Plano 18; o teste direto não a comprova.
 
 [Configuração](../../config.py) · [Carga do ambiente](../../runtime_env.py) ·
 [Ponte de inferência](../../llm_bridge.py) ·

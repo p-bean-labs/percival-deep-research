@@ -1,6 +1,9 @@
 """Disposable SearX, source and OpenAI fixture for the direct Docker probe."""
 
+import os
+import time
 from http.server import ThreadingHTTPServer
+from pathlib import Path
 
 from pipeline_probe import Upstream
 
@@ -33,6 +36,20 @@ class Fixture(Upstream):
         if self.headers.get("Authorization") != "Bearer fixture-not-real":
             self.send_error(401)
             return
+        state = os.environ.get("FIXTURE_STATE_DIR")
+        if state:
+            directory = Path(state)
+            mode = (directory / "mode").read_text().strip()
+            (directory / "started").write_text("1")
+            if mode == "slow":
+                time.sleep(45)
+            elif mode == "reject":
+                self.rfile.read(int(self.headers.get("Content-Length", "0")))
+                self.send_response(401)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(b'{"error":{"message":"fixture-private-body-marker"}}')
+                return
         super().do_POST()
 
 
