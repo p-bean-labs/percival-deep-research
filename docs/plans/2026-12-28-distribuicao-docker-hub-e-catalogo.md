@@ -50,6 +50,10 @@ próprias verificações de produto do Deep Research.
 - Começar pela implementação e qualificação local. Push, publicação no
   Docker Hub e atualização do índice externo ficam para a etapa de
   publicação e dependem de autorização para essas ações externas.
+- Bill autorizou o agente a preparar o repositório no Docker Hub quando
+  pertinente, usando o acesso disponível na máquina. Verificar acesso,
+  visibilidade e proteção de tags; a autorização de preparação não é
+  publicação da imagem.
 - Usar fixtures sintéticas na qualificação. Ensaio com provedor real e
   credenciais reais depende de solicitação específica de Bill.
 - Manter o gate de publicação de zero HIGH/CRITICAL, inclusive achados
@@ -190,6 +194,10 @@ próprias verificações de produto do Deep Research.
 
 ### 2.2 · Preparar o registry e os secrets
 
+- [x] Bill configurou o environment `release` no repositório canônico.
+  A captura de 2026-12-30 mostra nele os secrets `DOCKERHUB_USERNAME` e
+  `DOCKERHUB_TOKEN`, sem revisores obrigatórios ou temporizador. Ela não
+  comprova seus valores nem o cadastro como secrets de repositório.
 - [ ] Confirmar que `docker.io/pbeanlabs/percival-deep-research` é público
   e tem tags de versão imutáveis. O workflow pinado serializa releases
   por imagem e depende dessa proteção. Se o destino não puder fornecê-la,
@@ -197,9 +205,11 @@ próprias verificações de produto do Deep Research.
   tag combinada com a serialização antes de habilitar a publicação.
 - [ ] Cadastrar `DOCKERHUB_USERNAME` e `DOCKERHUB_TOKEN` em **Repository
   secrets** do Deep Research, com a conta `pbeanlabs` e o token adotado no
-  AgentMail. A conta GitHub `p-bean-labs` é pessoal. Seguir a rotação
-  definida no AgentMail, que atualiza cada repositório adotante e a sessão
-  do host Percival. Usar os gates automatizados, sem environment por MCP,
+  AgentMail. Os secrets já cadastrados no environment `release` não são
+  automaticamente encaminhados pelo caller planejado; confirmar o cadastro
+  no escopo do repositório. A conta GitHub `p-bean-labs` é pessoal. Seguir
+  a rotação definida no AgentMail, que atualiza cada repositório adotante e
+  a sessão do host Percival. Usar os gates automatizados, sem environment por MCP,
   revisores obrigatórios ou proteção extra de `main`.
 
 ### 2.3 · Publicar o próprio artefato qualificado
