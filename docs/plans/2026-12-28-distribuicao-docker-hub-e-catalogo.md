@@ -268,21 +268,15 @@ publicação e verificação reais, quando os bloqueios forem resolvidos.
   build normalizado. Os gates, a atestação e o pull anônimo cobrem a
   imagem produzida pelo workflow compartilhado. A ficha canônica ainda
   não existe; este parágrafo é o texto a copiar.
-- [ ] Checks locais desta correção e CI verde no SHA exato do remoto.
-  O run `52788778633` de `3b94b1b` não pode ser reusado: o job de teste
-  falhou e o job Docker não iniciou. A falha de teste compatível com o
-  ambiente da CI é o caminho absoluto `/home/bill/Projects/...` em
-  `test_patch_idempotente`; a suíte local, onde esse caminho existe,
-  passava. O run `52794394850` de `661baa1` passou o job de teste, mas
-  o passo de build reproduzível saiu com código 1 em 1m52s, cedo demais
-  para dois builds limpos completos, e a anotação não trouxe a causa.
-  O helper agora usa `docker buildx build --load` (o builder de
-  `setup-buildx-action` não publica a tag sem isso) e a CI descarta o
-  cache do builder antes da comparação. O run `52797545955` de
-  `8e31bab` passou esse passo; falhou em `Publish scan result` porque
-  `--output trivy.json` gravava o relatório dentro do container e
-  `--rm` o descartava antes do checker. Não marcar este item sem o
-  run verde do SHA enviado.
+- [x] Checks locais desta correção e CI verde no SHA exato do remoto.
+  O SHA qualificado é `95312b1fe8db82e32eba48bedde88688d0134ee4`.
+  O run `52802609658` terminou `success` em 2026-12-30T17:37:21Z:
+  job de teste e job Docker `success`, incluindo build reproduzível,
+  SBOM, scan e `Publish scan result`. Este registro não altera esse
+  SHA. Runs anteriores não servem: `52788778633` (`3b94b1b`) falhou
+  no teste e não iniciou o Docker; `52794394850` (`661baa1`) falhou
+  no build reproduzível; `52797545955` (`8e31bab`) passou esse passo
+  e falhou porque o relatório do Trivy ficava dentro do container.
 
 ### 2.2 · Preparar o registry e os secrets
 
