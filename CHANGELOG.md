@@ -4,6 +4,15 @@ All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/),
 versioning follows [SemVer](https://semver.org/).
 
+## [3.1.2] — 2026-12-30
+
+### Fixed
+
+- Exclude unused `langgraph-cli` from the published image. `gpt-researcher`
+  0.16.0 lists it, but the server and worker do not import it. The CLI
+  embeds a public Supabase anon JWT that fails the image secret gate.
+  Git tag `v3.1.1` remains; no image was published for it.
+
 ## [3.1.1] — 2026-12-30
 
 ### Changed

@@ -1,6 +1,6 @@
 # 🤖 Percival Deep Research — percival.OS MCP
 
-**Version 3.1.1** · [CHANGELOG](CHANGELOG.md) · [percival.OS](https://github.com/bill-kopp-ai-dev/percival.OS)
+**Version 3.1.2** · [CHANGELOG](CHANGELOG.md) · [percival.OS](https://github.com/bill-kopp-ai-dev/percival.OS)
 
 [![Docker](https://img.shields.io/badge/runtime-Docker%20First-blue.svg)]()
 [![MCP](https://img.shields.io/badge/mcp-server-blue.svg)]()
@@ -1017,7 +1017,8 @@ synthesis across numerous sources.
 
 | Version | Status | Notes |
 |---|---|---|
-| 3.1.1 | ✅ current | Isolated research workers, secret-file configuration and hardened Docker release workflow |
+| 3.1.2 | ✅ current | Excludes unused `langgraph-cli` so the image secret gate can publish the official release |
+| 3.1.1 | 🟠 tagged, not published | Git tag preserved after the image secret scan rejected a public JWT in `langgraph-cli`; no OCI tag was pushed |
 | 3.0.1 | 🟠 superseded | Docker encapsulation (multi-stage image, stdio default, MCP catalog metadata); lint pass (161 → 0); image shrink (1.7 GB → 1.37 GB) |
 | 3.0.0 | 🟠 superseded | 4 new prompts; strict-bool on `include_context`; INFERENCE_LLM placeholder detector |
 | 2.3.x | 🟠 superseded | last with `include_context='yes'` accepted |

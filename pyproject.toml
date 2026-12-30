@@ -1,6 +1,6 @@
 [project]
 name = "percival-deep-research"
-version = "3.1.1"
+version = "3.1.2"
 description = "Percival Deep Research MCP Server — multi-source web research and report generation, optimized for the Nanobot agent ecosystem"
 readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.12"
@@ -75,9 +75,12 @@ override-dependencies = [
     "meteorjson==3.13.0",
 ]
 # Global exclusion is the form uv 0.9.30 accepts. Scoped package tables were
-# added later and are rejected by the Dockerfile's uv. Remove this exclusion
-# when gpt-researcher stops requiring orjson.
-exclude-dependencies = ["orjson"]
+# added later and are rejected by the Dockerfile's uv. Remove an exclusion
+# when the upstream metadata stops requiring that package.
+# langgraph-cli is unused and embeds a public Supabase anon JWT that the
+# image secret gate rejects. orjson has no published fix for the CVEs that
+# blocked publication.
+exclude-dependencies = ["langgraph-cli", "orjson"]
 
 [tool.ruff]
 line-length = 100
