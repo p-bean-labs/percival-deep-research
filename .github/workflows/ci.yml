@@ -32,30 +32,23 @@ jobs:
           uv run --with ruff==0.16.10 ruff check .
           uv run --with ruff==0.16.10 ruff format --check .
       - name: Run tests
-        # Failures are also emitted as annotations. Job logs require admin
-        # access on this repository, so the annotation is the visible record.
+        # Job logs require admin access. On failure, copy the summary into
+        # annotations. Avoid a heredoc: an indented terminator is a shell
+        # syntax error and exits 2 before pytest's own status is visible.
         run: |
           set +e
-          set -o pipefail
-          uv run --no-sync pytest -q --tb=line | tee pytest-out.txt
-          status=${PIPESTATUS[0]}
-          set -e
+          uv run --no-sync pytest -q --tb=line > pytest-out.txt 2>&1
+          status=$?
+          cat pytest-out.txt
           if [ "$status" -ne 0 ]; then
-            python3 - << 'PY'
-            from pathlib import Path
-
-            text = Path("pytest-out.txt").read_text(encoding="utf-8", errors="replace")
-            lines = [
-                line
-                for line in text.splitlines()
-                if line.startswith("FAILED ") or line.startswith("E ")
-            ]
-            for line in lines[:20]:
-                safe = line.replace("%", "%25").replace("\r", "%0D")
-                print(f"::error::{safe}")
-            if not lines:
-                print("::error::pytest failed without a FAILED/E summary line")
-            PY
+            matches=$(grep -E '^(FAILED |ERROR |E )' pytest-out.txt | head -20 || true)
+            if [ -z "$matches" ]; then
+              matches=$(tail -n 15 pytest-out.txt)
+            fi
+            while IFS= read -r line; do
+              [ -z "$line" ] && continue
+              printf '::error::%s\n' "${line//%/%25}"
+            done <<< "$matches"
             exit "$status"
           fi
       - name: Coverage threshold is enforced by the canonical command
@@ -177,9 +170,9 @@ jobs:
         # findings are recorded in docs/security/ (VEX + owner decision);
         # the step fails only on a new HIGH/CRITICAL finding, so a new
         # advisory cannot pass unnoticed.
-        # `0.30.0` is not a tag, so the job could not start. The release tag
-        # is `v0.30.0`; pin that commit so a retag cannot move the scanner.
-        uses: aquasecurity/trivy-action@6c175e9c4083a92bbca2f9724c8a5e33bc2d97a5 # v0.30.0
+        # Same pin as the shared publish workflow. `v0.30.0` cannot start:
+        # it calls aquasecurity/setup-trivy@v0.2.2, and that tag does not exist.
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: percival-deep-research:ci
           format: cyclonedx

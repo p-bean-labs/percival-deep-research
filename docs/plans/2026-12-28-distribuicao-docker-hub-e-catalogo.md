@@ -247,8 +247,12 @@ publicação e verificação reais, quando os bloqueios forem resolvidos.
   permissões `contents: read`, `id-token: write` e `attestations: write`.
   O job Docker usa Python 3.12, que fornece `tomllib`. O run
   `52788778633` do SHA `3b94b1b` não iniciou o job Docker porque
-  `aquasecurity/trivy-action@0.30.0` não é uma tag. O pin vigente é o
-  commit `6c175e9c4083a92bbca2f9724c8a5e33bc2d97a5` de `v0.30.0`.
+  `aquasecurity/trivy-action@0.30.0` não é uma tag. O commit de
+  `v0.30.0` também não serve: ele chama `setup-trivy@v0.2.2`, tag
+  inexistente, e o run `52793547803` falhou nessa resolução. O pin
+  vigente é o do workflow de publicação,
+  `ed142fd0673e97e23eac54620cfb913e5ce36c25` (`v0.36.0`), que fixa
+  `setup-trivy` por commit.
 - [x] `scripts/docker-release-smoke.sh IMAGE VERSION` usa a imagem
   recebida, sem rebuild, e provisiona só o cliente `mcp==1.30.0`.
   Aceita tag local e `repo@sha256:…`. Confere o label OCI com `VERSION`
