@@ -123,8 +123,8 @@ ARG GPT_RESEARCHER_VERSION=0.16.0
 # required for the Docker MCP Catalog (hub.docker.com/mcp).
 LABEL org.opencontainers.image.title="percival-deep-research" \
       org.opencontainers.image.description="Multi-source web research and report generation MCP server, optimized for the Nanobot agent ecosystem." \
-      org.opencontainers.image.source="https://github.com/bill-kopp-ai-dev/percival-deep-research" \
-      org.opencontainers.image.documentation="https://github.com/bill-kopp-ai-dev/percival-deep-research/blob/main/README.md" \
+      org.opencontainers.image.source="https://github.com/p-bean-labs/percival-deep-research" \
+      org.opencontainers.image.documentation="https://github.com/p-bean-labs/percival-deep-research/blob/main/README.md" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.vendor="Positronic Bean Labs" \
       org.opencontainers.image.version="${VERSION}" \

@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/),
 versioning follows [SemVer](https://semver.org/).
 
+## [3.1.1] — 2026-12-30
+
+### Changed
+
+- Prepare the official Docker release and use the canonical standalone repository.
+- Support secret files and isolated research workers with timeout and cancellation.
+
 ## [Unreleased] — 2026-10-09
 
 ### Fixed

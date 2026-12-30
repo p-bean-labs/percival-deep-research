@@ -203,6 +203,24 @@ próprias verificações de produto do Deep Research.
 
 ## Etapa 2 — Candidata e publicação por tag
 
+### Preparação parcial — 2026-12-30
+
+O caller de release, a CI reutilizável, o smoke sintético e a identidade
+`3.1.1` foram preparados. A candidata local passou no smoke direto e nos
+testes, mas **não está qualificada para publicação**. O scan e seus limites
+estão registrados em [evidência da candidata](../security/2026-12-30-release-preparation.md).
+Dois achados de `orjson` sem correção conhecida reprovam o gate definido;
+a CI também rejeita IDs ainda não registrados no VEX histórico. Não criar a
+tag nem relaxar qualquer gate sem resolver esses bloqueios e seguir a decisão
+de Bill sobre achados sem correção.
+
+A consulta anônima ao Docker Hub retornou 404 para o repositório pretendido.
+A tentativa de consultar a credencial do helper Docker ficou pendente; portanto
+não se comprovou acesso de escrita, criação, visibilidade ou imutabilidade.
+Os nomes dos dois secrets foram confirmados no repositório GitHub, mas não seus
+valores. As tarefas abaixo permanecem abertas até a validação no SHA limpo e a
+publicação e verificação reais, quando os bloqueios forem resolvidos.
+
 ### 2.1 · Preparar o SHA e o caller
 
 - [ ] Verificar a origem canônica adotada no GitHub

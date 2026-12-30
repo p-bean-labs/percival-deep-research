@@ -1,6 +1,6 @@
 # 🤖 Percival Deep Research — percival.OS MCP
 
-**Version 3.0.1** · [CHANGELOG](CHANGELOG.md) · [percival.OS](https://github.com/bill-kopp-ai-dev/percival.OS)
+**Version 3.1.1** · [CHANGELOG](CHANGELOG.md) · [percival.OS](https://github.com/bill-kopp-ai-dev/percival.OS)
 
 [![Docker](https://img.shields.io/badge/runtime-Docker%20First-blue.svg)]()
 [![MCP](https://img.shields.io/badge/mcp-server-blue.svg)]()
@@ -181,17 +181,15 @@ Use this path for local development, debugging, and test runs. It is not the
 recommended deployment path:
 
 ```bash
-git clone https://github.com/bill-kopp-ai-dev/percival.OS.git
-cd percival.OS/percival-deep-research   # this directory
+git clone https://github.com/p-bean-labs/percival-deep-research.git
+cd percival-deep-research
 
 uv sync                                  # installs dependencies
 uv run python scripts/patch_gpt_researcher.py
 uv run percival-deep-research            # boots in stdio mode
 ```
 
-> **Note**: this server lives in the `percival-deep-research/` subdirectory
-> of the `percival.OS` monorepo. All commands below assume you're inside
-> that directory.
+> All commands below assume you are inside the cloned repository.
 
 ### Pre-built Docker image
 
@@ -999,8 +997,8 @@ with multi-step research capabilities that require validation and
 synthesis across numerous sources.
 
 - **percival.OS monorepo**: [github.com/bill-kopp-ai-dev/percival.OS](https://github.com/bill-kopp-ai-dev/percival.OS)
-- **This server's directory**: `percival.OS/percival-deep-research/`
-- **Issues**: [github.com/bill-kopp-ai-dev/percival.OS/issues](https://github.com/bill-kopp-ai-dev/percival.OS/issues)
+- **This server**: [github.com/p-bean-labs/percival-deep-research](https://github.com/p-bean-labs/percival-deep-research)
+- **Issues**: [github.com/p-bean-labs/percival-deep-research/issues](https://github.com/p-bean-labs/percival-deep-research/issues)
 - **License**: [MIT](LICENSE)
 
 ---
@@ -1009,7 +1007,8 @@ synthesis across numerous sources.
 
 | Version | Status | Notes |
 |---|---|---|
-| 3.0.1 | ✅ current | Docker encapsulation (multi-stage image, stdio default, MCP catalog metadata); lint pass (161 → 0); image shrink (1.7 GB → 1.37 GB) |
+| 3.1.1 | ✅ current | Isolated research workers, secret-file configuration and hardened Docker release workflow |
+| 3.0.1 | 🟠 superseded | Docker encapsulation (multi-stage image, stdio default, MCP catalog metadata); lint pass (161 → 0); image shrink (1.7 GB → 1.37 GB) |
 | 3.0.0 | 🟠 superseded | 4 new prompts; strict-bool on `include_context`; INFERENCE_LLM placeholder detector |
 | 2.3.x | 🟠 superseded | last with `include_context='yes'` accepted |
 | 2.2.x | 🟠 superseded | single-endpoint inference introduced |

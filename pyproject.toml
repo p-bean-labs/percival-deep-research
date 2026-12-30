@@ -1,6 +1,6 @@
 [project]
 name = "percival-deep-research"
-version = "3.0.1"
+version = "3.1.1"
 description = "Percival Deep Research MCP Server — multi-source web research and report generation, optimized for the Nanobot agent ecosystem"
 readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.12"
@@ -24,9 +24,9 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/bill-kopp-ai-dev/percival.OS"
-Issues = "https://github.com/bill-kopp-ai-dev/percival.OS/issues"
-Changelog = "https://github.com/bill-kopp-ai-dev/percival.OS/blob/main/percival-deep-research/CHANGELOG.md"
+Repository = "https://github.com/p-bean-labs/percival-deep-research"
+Issues = "https://github.com/p-bean-labs/percival-deep-research/issues"
+Changelog = "https://github.com/p-bean-labs/percival-deep-research/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = [

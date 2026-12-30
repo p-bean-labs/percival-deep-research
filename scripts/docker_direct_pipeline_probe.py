@@ -26,7 +26,7 @@ def docker(*args, **kwargs):
     return subprocess.run(["docker", *args], check=True, text=True, **kwargs)
 
 
-async def exercise(command, container=None):
+async def exercise(command, container=None, expected_version=None):
     async with stdio_client(StdioServerParameters(command="docker", args=command)) as (
         reader,
         writer,
@@ -35,6 +35,21 @@ async def exercise(command, container=None):
             reader, writer, read_timeout_seconds=timedelta(seconds=150)
         ) as client:
             init = await client.initialize()
+            if expected_version:
+                assert init.serverInfo.version == expected_version, init.serverInfo.version
+                ports = json.loads(
+                    subprocess.check_output(
+                        [
+                            "docker",
+                            "inspect",
+                            "--format",
+                            "{{json .HostConfig.PortBindings}}",
+                            container,
+                        ],
+                        text=True,
+                    )
+                )
+                assert not ports, ports
             tools = {tool.name for tool in (await client.list_tools()).tools}
             assert tools == {
                 "research_quick_search",
@@ -64,7 +79,7 @@ async def exercise(command, container=None):
             assert not report.isError and "# Fixture report" in report.content[0].text
             resource = await client.read_resource("research://fixture%20research")
             assert resource.contents[0].text.startswith("[SECURITY WARNING:")
-            if container:
+            if container and not expected_version:
                 await measure(client, container, research_id)
             print(
                 json.dumps(
@@ -144,6 +159,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("image")
     parser.add_argument("--measure", action="store_true")
+    parser.add_argument("--expected-version")
     args = parser.parse_args()
     nonce = uuid.uuid4().hex[:12]
     network = "dr-fixture-" + nonce
@@ -193,10 +209,10 @@ def main():
                 "--mount",
                 f"type=bind,src={key},dst=/app/.secrets/inference_api_key,readonly",
             ]
-            container = "dr-measure-" + nonce if args.measure else None
+            container = "dr-probe-" + nonce if args.measure or args.expected_version else None
             if container:
                 command.extend(["--name", container, "--memory", "2g", "--pids-limit", "256"])
-            else:
+            if not args.measure:
                 command.append("--rm")
             for env in (
                 "INFERENCE_API_KEY_FILE=/app/.secrets/inference_api_key",
@@ -207,11 +223,11 @@ def main():
                 "MCP_TRANSPORT=stdio",
             ):
                 command.extend(["-e", env])
-            asyncio.run(exercise([*command, args.image], container))
+            asyncio.run(exercise([*command, args.image], container, args.expected_version))
         finally:
             if args.measure:
                 subprocess.run(
-                    ["docker", "rm", "-f", "dr-measure-" + nonce],
+                    ["docker", "rm", "-f", "dr-probe-" + nonce],
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,
                 )
