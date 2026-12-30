@@ -4,9 +4,11 @@
 
 A entrega de origem é uma imagem oficial no Docker Hub, homologada por
 digest, com ficha e metadados candidatos para a fase 1 do Plano 18.
-O gestor registra o app como **Aguardando configuração** até validar a
-inferência. O Plano 18 qualifica o runtime gerenciado, o Plano 19 incorpora
-o pin ao bundle atestado do instalador e o Plano 20 entrega a configuração
+No fluxo a implementar, o gestor registra o app como **Aguardando
+configuração** enquanto faltarem parâmetros obrigatórios e disponibiliza
+as ferramentas após um teste de uso. O Plano 18 qualifica o runtime
+gerenciado, o Plano 19 incorpora o pin ao bundle atestado do instalador
+e o Plano 20 entrega a configuração
 autenticada. A qualificação e a promoção na loja seguem os Planos 03 e 04
 da IaC. Docker MCP Catalog, claim no MCP Registry oficial e `linux/arm64`
 ficam para outro ciclo.
@@ -18,12 +20,16 @@ ficam para outro ciclo.
 
 ## Ponto de partida
 
-O produto declara `3.0.1`. O Compose monta `/app/.env` somente leitura,
-e a configuração aceita uma chave de inferência literal com fallback para
-`OPENAI_API_KEY`. O índice tem uma entrada draft com `INFERENCE_API_KEY`
-e `/app/reports`. A CI já exercita stdio e HTTP, build reproduzível e SBOM.
-O scan de CI tria achados contra o VEX histórico. O remote local e o label
-OCI ainda apontam para `bill-kopp-ai-dev/percival-deep-research`.
+No checkout `1f804e5`, o produto declara `3.0.1` e usa Python 3.12
+na CI e na imagem. O Compose monta `/app/.env` somente leitura. A
+configuração aceita chave literal com fallback para `OPENAI_API_KEY`.
+O startup e o `/health` também admitem uma URL de inferência sem chave.
+O índice tem um draft com `INFERENCE_API_KEY` e o bind obrigatório
+`/app/reports`, ainda sem `server.json`. A CI tem conformance stdio,
+smoke HTTP, build reproduzível, SBOM e triagem Trivy por ID contra o VEX
+histórico. O remote local e o label OCI apontam para
+`bill-kopp-ai-dev/percival-deep-research`. O `pyproject.toml` e o guia de
+instalação contêm referências de origem ao monorepo.
 
 O AgentMail publicou e homologou `0.5.1` pelo fluxo de GitHub Actions
 por tag. Reusar o workflow de publicação validado nesse piloto e as
@@ -36,43 +42,89 @@ próprias verificações de produto do Deep Research.
 
 ## Etapa 1 — Perfil de execução e evidência local
 
-- [ ] **Configuração.** Implementar `INFERENCE_API_KEY_FILE` no carregamento
-  central. Seguir a precedência do AgentMail para desenvolvimento
-  (literal primário não vazio, arquivo, fallback legado), considerando
-  que `/app/.env` fornece valores ausentes via `override=False`. No perfil
-  gerenciado, fornecer somente a referência
-  `/app/.secrets/inference_api_key`, em mount individual somente leitura,
-  legível pelo UID 1000. Sem literal primário, arquivo declarado ilegível,
-  inválido ou vazio deve falhar com erro redigido antes de qualquer
-  chamada externa. Preservar a compatibilidade com configurações atuais e
-  conferir a propagação da chave ao worker pelo mecanismo existente, com
-  argv, diagnósticos e configuração do gestor livres de valores secretos.
-- [ ] **Busca e rede.** Qualificar primeiro DuckDuckGo, perfil sem chave,
-  com fixtures locais de busca, páginas e inferência. Registrar as
-  conexões necessárias ao buscador, às páginas fonte e ao endpoint de
-  inferência. Conferir startup livre de downloads de metadados. Um perfil
-  Brave futuro precisa de `BRAVE_API_KEY_FILE` e suporte explícito à
-  exigência condicional no gestor e no índice.
+- [ ] **Configuração.** Resolver `INFERENCE_API_KEY_FILE` na carga central.
+  Depois do `load_dotenv(override=False)`, usar literal primário não
+  vazio, arquivo e fallback legado, nessa ordem. Se o arquivo for a
+  fonte selecionada, caminho vazio, arquivo ausente, ilegível ou conteúdo
+  inválido devem produzir erro redigido antes de chamadas externas,
+  inclusive quando houver endpoint ou fallback legado configurado.
+  Preservar a configuração legada por URL sem chave quando nenhuma
+  fonte de chave for fornecida. No perfil gerenciado, entregar a chave
+  somente por `INFERENCE_API_KEY_FILE=/app/.secrets/inference_api_key`,
+  com bind individual de arquivo regular, somente leitura e legível por
+  UID 1000. Usar o mesmo resultado efetivo no startup, no `/health` e
+  na ponte `llm_bridge.py` para o upstream. Hoje a ponte preserva um
+  `OPENAI_API_KEY` já definido. Testar o caso de coexistência para que,
+  quando o arquivo for a fonte selecionada, o valor legado não substitua
+  a chave nas chamadas do upstream. Os workers herdam o ambiente e
+  carregam a configuração no próprio processo. Provar pesquisa e
+  relatório sem chaves literais auxiliares na receita, inclusive
+  `OPENAI_API_KEY`. Fazer a fixture de inferência exigir o valor
+  sintético do arquivo no cabeçalho de autorização. A fixture existente
+  aceita qualquer cabeçalho, e o startup aceita apenas o endpoint.
+  Manter valores fora de argv, diagnósticos e da configuração do gestor.
+  Atualizar a documentação do perfil, da precedência e da configuração
+  preservada do Positronic por `/app/.env`.
+- [ ] **Busca e rede.** Adotar `RETRIEVER=duckduckgo` inicialmente.
+  O adaptador tenta DuckDuckGo e, em caso de falha ou resultado vazio,
+  Yahoo, com 5 s de timeout de socket por tentativa. Exercitar seleção e
+  fallback com doubles nos testes Python. No smoke Docker, usar SearX
+  como buscador sintético, com páginas e inferência locais, conforme a
+  fixture de pipeline existente. Esse ensaio comprova a cadeia de chamadas.
+  Registrar o egress do perfil candidato para DuckDuckGo, Yahoo,
+  páginas fonte e endpoint de inferência. Conferir o
+  startup com a rede restrita às fixtures para detectar dependência de
+  downloads externos de metadados. Um perfil Brave futuro precisa de
+  `BRAVE_API_KEY_FILE` e suporte à exigência condicional no gestor e no
+  índice.
 - [ ] **Receita.** Stdio com stdin aberto, stdout reservado a JSON-RPC,
   diagnóstico sanitizado em stderr, sem TTY, portas ou healthcheck HTTP.
   Aplicar UID/GID `1000:1000`, um init, raiz somente leitura, tmpfs de
   64 MiB em `/tmp` com `noexec,nosuid,nodev`, `cap_drop: ALL` e
-  `no-new-privileges`. Medir o consumo para fixar limites de memória e
-  processos e o prazo de parada. Conferir o uso real de `/app/logs` e
-  `/app/reports` antes de fechar a receita e reconciliar o mount de dados
-  exigido pelo draft. O servidor devolve Markdown ao cliente. A ficha deve
-  indicar quem persiste os relatórios quando houver exportação.
+  `no-new-privileges`. Começar com bridge e sem binds amplos do host.
+  O entrypoint envia logs a stderr e a ferramenta devolve Markdown como
+  texto. Testar a receita direta sem os binds de `/app/logs` e
+  `/app/reports` do Compose. Se a prova confirmar que são dispensáveis,
+  remover a exigência de `/app/reports` e ajustar `writable_data` no
+  draft, preservando exportação opcional pelo cliente. Registrar na ficha
+  que pesquisas, contexto e cache expiram e ficam em memória do processo.
+  Medir consumo e parada com carga representativa. O relatório e a leitura
+  de recurso em cache miss também iniciam workers e não passam pelo
+  limitador compartilhado por pesquisa aprofundada e busca rápida.
+  Entregar ao Plano 18 os limites de memória e processos e o prazo de
+  parada comprovados. Declarar no YAML apenas campos aceitos pelo
+  contrato do gestor.
 - [ ] **Pipeline e lifecycle.** Reusar os probes para comprovar
   `initialize`, `tools/list`, busca rápida, pesquisa aprofundada até
   `research_id`, contexto, fontes e relatório em fixture. Preservar os
-  envelopes e avisos de conteúdo externo. Verificar ausência de
-  configuração, fila, timeout, cancelamento, recuperação em nova chamada
-  e encerramento por EOF e sinais. Manter pesquisa e relatório em
-  workers isolados. Registrar tempos, consumo e orçamento para o Plano 18,
-  considerando os padrões de até 30 s de admissão e 90 s por worker.
-  Ensaio com provedor real depende de opt-in específico.
+  envelopes ou avisos de conteúdo externo nos caminhos correspondentes.
+  O probe de conformance atual cobre handshake, descoberta e EOF. O de
+  timeout usa stdio, SearX em rede do host e chave literal sintética. O
+  de pipeline usa fixture semelhante e passa pelo broker auxiliar e
+  pelos wrappers do Nanobot. Reaproveitar a fixture e as assertivas
+  para um smoke direto que rode a imagem recebida em bridge, com o bind
+  de segredo e sem checkout irmão. Reusar o probe atual de broker na
+  investigação de transporte e na integração do Plano 18, conforme o
+  perfil exercitado.
+- [ ] **Falhas, tempo e parada.** Verificar ausência de configuração,
+  rejeição sanitizada do provedor, timeout e cancelamento com coleta do
+  worker, e recuperação com nova chamada que inicia trabalho. Em falha
+  no relatório, conferir que a sessão anterior continua disponível.
+  Testar saturação da fila sem confundir sua admissão de até 30 s com
+  os 90 s padrão por worker. Orçar também criação do subprocesso,
+  limpeza e serialização dentro dos limites de 150 s no broker, 180 s no
+  wrapper e 190 s na leitura HTTP a conferir no Plano 18. A busca rápida
+  roda no processo principal e tem orçamento próprio de rede. Registrar
+  EOF, SIGTERM e SIGINT conforme observados. Verificar diagnósticos com
+  valores sintéticos em falhas, pois o servidor ainda registra exceções
+  completas via `handle_exception` e a busca rápida registra a consulta
+  diretamente. Corrigir os caminhos que exponham credenciais ou corpos
+  sensíveis. Ensaio com provedor real depende de opt-in específico.
 
 [Configuração](../../config.py) · [Carga do ambiente](../../runtime_env.py) ·
+[Ponte de inferência](../../llm_bridge.py) ·
+[Health](../../percival_research/health.py) · [Worker](../../percival_research/research_worker_client.py) ·
+[Busca limitada](../../percival_research/retrievers/bounded_duckduckgo.py) ·
 [Compose](../../docker-compose.yml) · [Probe de pipeline](../../scripts/pipeline_probe.py) ·
 [Probe de timeout](../../scripts/timeout_probe.py)
 
@@ -81,26 +133,39 @@ próprias verificações de produto do Deep Research.
 ### 2.1 · Preparar o SHA e o caller
 
 - [ ] Confirmar a origem canônica proposta no GitHub
-  (`p-bean-labs/percival-deep-research`) e alinhar remote, documentação e
-  label OCI. Fechar um SHA de checkout limpo em `main`. Alinhar a versão
-  em `pyproject.toml`, lock, CLI, README, CHANGELOG e referências de
-  desenvolvimento aplicáveis. Usar tag Git `vX.Y.Z` e tag OCI `X.Y.Z`.
+  (`p-bean-labs/percival-deep-research`) e alinhar remote, URLs de
+  distribuição no README e no pacote e labels OCI de origem e
+  documentação. Fechar o SHA de um checkout limpo em `main` depois de
+  alinhar a versão em `pyproject.toml`, `uv.lock`, fallback de
+  `__version__`, README e CHANGELOG. Usar tag Git `vX.Y.Z` e tag OCI
+  `X.Y.Z`.
 - [ ] Tornar a CI existente chamável via `workflow_call`. O caller
   `Release`, acionado por tag, executa `qualify` com a CI local e chama
   `p-bean-labs/percival-agentmail-mcp/.github/workflows/publish-mcp-dockerhub.yml@b95c8959c2e638c1d36b7dab0c2a47056a99f6b1`
   após seu sucesso. Passar `image: percival-deep-research`, encaminhar
   explicitamente os dois secrets e conceder ao job `contents: read`,
-  `id-token: write` e `attestations: write`.
-- [ ] Conferir o contrato do workflow pinado para `Dockerfile`,
-  `pyproject.toml`, `uv.lock`, `scripts/write_docker_ci_manifest.py`
-  e `scripts/docker-release-smoke.sh IMAGE VERSION`. Implementar o smoke
-  com dados sintéticos e os probes reutilizáveis da etapa 1. Preservar a
-  prova de reproduzibilidade da CI. O workflow pinado passa `VERSION` e
-  `GIT_SHA`. O build normalizado da CI passa também `SOURCE_DATE_EPOCH`.
-  Vincular a evidência de release ao build efetivamente publicado e
-  verificar a compatibilidade com o contrato de normalização antes de
-  habilitar a tag. Se for necessário alterar o workflow compartilhado,
-  qualificar a revisão no AgentMail e fixar o novo SHA.
+  `id-token: write` e `attestations: write`. Garantir Python com
+  `tomllib` no job Docker da CI, que lê a versão e roda o helper de
+  reproduzibilidade.
+- [ ] Implementar `scripts/docker-release-smoke.sh IMAGE VERSION`
+  conforme o ensaio sintético direto da etapa 1. Os jobs `publish` e
+  `verify` chamam o script após checkout, sem instalar o projeto.
+  O script deve aceitar tanto a tag local quanto `repo@sha256:…`, usar
+  a imagem recebida sem reconstruí-la e depender somente do ambiente
+  que esses jobs disponibilizam ou do provisionamento explícito da
+  fixture. Conferir `initialize.result.serverInfo.version` com
+  `VERSION` e com o label OCI. O CLI atual chama `run_server()`
+  diretamente e não implementa `--version`. Adaptar a checagem de rede
+  do AgentMail para verificar portas efetivamente publicadas, já que a
+  imagem do Deep Research declara `EXPOSE 8000` para o modo HTTP.
+- [ ] Preservar o manifesto de build existente, compatível com os
+  argumentos do workflow, incluindo as três bases por digest e o hash
+  do lock. Manter a normalização e o check de dois builds limpos na CI.
+  O workflow pinado fornece apenas `VERSION` e `GIT_SHA` e o Dockerfile
+  deixa a normalização de timestamps desativada com `SOURCE_DATE_EPOCH=0`.
+  Registrar essa diferença na ficha. A prova de reproduzibilidade da
+  CI cobre o build normalizado. Os gates, a atestação e o pull anônimo
+  da release cobrem a imagem produzida pelo workflow compartilhado.
 - [ ] Rodar os checks locais aplicáveis e obter a CI de `main` verde no
   SHA exato do remoto canônico. Reusar o run existente daquele SHA.
   Corrigir falhas antes de criar a tag.
@@ -121,13 +186,17 @@ próprias verificações de produto do Deep Research.
 
 ### 2.3 · Publicar o próprio artefato qualificado
 
-- [ ] Antes da tag autorizada, confrontar a candidata com o gate de
-  publicação de zero HIGH/CRITICAL em OS e bibliotecas, inclusive achados
-  sem correção (`ignore-unfixed: false`). A CI atual aceita achados
-  reconhecidos pelo VEX. Isso não satisfaz o gate do workflow compartilhado.
-  Se houver bloqueio, corrigir dependências ou bases, atualizar o lock
-  quando aplicável e requalificar a candidata. Usar o VEX histórico para
-  triagem e rastreabilidade.
+- [ ] Antes da tag autorizada, avaliar os achados da candidata contra o
+  gate de publicação de zero HIGH/CRITICAL em OS e bibliotecas, inclusive
+  sem correção (`ignore-unfixed: false`). Reusar o `trivy.json` de CI
+  quando cobrir esses achados no mesmo build. O CycloneDX de CI é
+  informativo e filtra achados sem correção. Já o verificador do JSON
+  compara apenas IDs com o VEX, em todas as severidades reportadas,
+  sem validar status ou vínculo com a imagem. A presença de HIGH/CRITICAL
+  conhecidos no scan histórico orienta a investigação. Se confirmados
+  na candidata, resolver no código, dependências ou bases conforme a
+  origem do achado e requalificar. O gate definitivo roda no próprio
+  artefato de release.
 - [ ] Com CI verde, registry e secrets prontos, confirmar ausência das
   tags Git e OCI. Se a consulta falhar, diagnosticar antes de prosseguir.
   Criar a tag anotada no SHA exato e enviar somente essa ref.
@@ -173,8 +242,10 @@ próprias verificações de produto do Deep Research.
   atestação e evidências sanitizadas vinculadas ao artefato. Registrar
   receita comprovada, cinco ferramentas, um recurso e quatro prompts,
   mounts, rede, referências de segredo, limites, orçamento do worker,
-  prazo de parada e evidência de lifecycle. Indicar o digest anterior
-  utilizável ou a condição de primeira release oficial.
+  prazo de parada e evidência de lifecycle. Distinguir a identidade de
+  distribuição do nome anunciado pelo FastMCP (`percival_deep_research`).
+  Indicar o digest anterior utilizável ou a condição de primeira release
+  oficial.
 - [ ] Entregar a referência à ficha à fase 1 do Plano 18 e usar os
   metadados da etapa 4 para fechar a conferência. O Plano 18 verifica o
   broker e o lifecycle gerenciado e repassa o pin ao Plano 19.
@@ -186,27 +257,38 @@ próprias verificações de produto do Deep Research.
   `2025-12-11` com origem canônica e um pacote OCI stdio em
   `repo@sha256:…`, usando o digest homologado.
 - [ ] Alinhar nome, versão, plataforma e perfil com `pblabs.app.yaml`
-  0.2. Manter `INFERENCE_API_KEY` em `required_secrets`; no
+  0.2. Manter `INFERENCE_API_KEY` em `required_secrets`. No
   `server.json`, declarar o literal como secreto opcional e
   `INFERENCE_API_KEY_FILE` como `filepath` obrigatório e não secreto,
   sem valor preenchido. Declarar o mount individual obrigatório,
   `secret`, `read-only`, `installation-configured`, sem caminho de host.
-  Reconciliar mounts de dados, rede e prazo de parada com a receita.
-  Registrar em `lifecycle.observed` apenas verificações do contexto
-  correspondente. Atualizar as observações do gestor após o Plano 18.
+  O basename `inference_api_key` é parte do pareamento no resolver.
+  Declarar também os parâmetros não secretos que o perfil aceita, como
+  `INFERENCE_BASE_URL` e `INFERENCE_LLM`, pois o gestor recusa variáveis
+  ausentes das declarações do pacote. Indicar os defaults efetivos e a
+  validação necessária de endpoint e modelo, sem embutir valores de uma
+  instalação. Manter `RETRIEVER` no default DuckDuckGo no perfil inicial.
+  Reconciliar mounts de dados, `writable_data`, rede e prazo de parada
+  com a receita. Registrar a prova direta na ficha e deixar
+  `lifecycle.observed` como não verificado pelo gestor até a prova do
+  Plano 18, revisando as observações do draft atual.
 - [ ] Vincular a ficha e a receita em `servers/deep-research/README.md`,
   com efeitos das ferramentas, configuração, atualização e retorno.
   Manter `manifest-approved`, sem `approved_release` e fora de
   `catalog.yaml`. Preservar os metadados independentes do Toolkit.
-- [ ] Validar `server.json` diretamente contra o schema, conferir a
-  coerência com o draft YAML, executar `catalog.py --check` e os testes
-  aplicáveis do índice. A validação cruzada de `server.json` pelo gerador
-  cobre entradas promovidas. A futura promoção deve tratar a mesma
-  divergência registrada no AgentMail entre `required_secrets` e
-  literais secretos opcionais associados a referências obrigatórias.
+- [ ] Validar `server.json` diretamente contra o schema versionado no
+  índice, conferir a coerência com o draft YAML, executar
+  `catalog.py --check` e os testes aplicáveis do índice. O gerador cruza
+  metadados de entradas promovidas e o loader do gestor também exige
+  status `approved` para catálogo. O Plano 18 consome o draft com a
+  ficha no percurso dos MCPs incluídos pelo bundle. A futura promoção
+  precisa tratar no gerador a mesma divergência do AgentMail entre
+  `required_secrets` e literais secretos opcionais associados a
+  referências obrigatórias.
 
 [Entrada Deep Research](../../../pblabs-mcp-index/servers/deep-research/pblabs.app.yaml) ·
 [Gerador do índice](../../../pblabs-mcp-index/scripts/catalog.py) ·
+[Resolver do gestor](../../../nanobot/nanobot/mcp_docker/catalog.py) ·
 [Metadados Toolkit](../../docker/README.md)
 
 ## Aceite
