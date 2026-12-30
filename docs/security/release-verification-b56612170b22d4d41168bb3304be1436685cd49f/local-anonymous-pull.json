@@ -1,0 +1,18 @@
+{
+  "anonymous": true,
+  "docker_config": "empty",
+  "gated_image_id": "not retrieved from the workflow artifact",
+  "host_image_id": "sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd",
+  "host_image_id_note": "On this store, docker image inspect .Id presented the published manifest digest. It is not the workflow image_id.",
+  "license": "MIT",
+  "platform": "linux/amd64",
+  "published_digest": "sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd",
+  "reference": "docker.io/pbeanlabs/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd",
+  "revision": "b56612170b22d4d41168bb3304be1436685cd49f",
+  "smoke_repeated_locally": false,
+  "source": "https://github.com/p-bean-labs/percival-deep-research",
+  "user": "percival",
+  "version": "3.1.2",
+  "workflow_verify_job": "success",
+  "workflow_verify_record": "not downloaded; artifact 18284452829"
+}

@@ -1,6 +1,6 @@
 # Deep Research — Qualificar a imagem oficial e integrar ao Percival
 
-**Data** 2026-12-28 · **Revisão** 2026-12-30 · **Estado** planejado · **Primeiro alvo** `linux/amd64`
+**Data** 2026-12-28 · **Revisão** 2026-12-30 · **Estado** etapa 2 publicada · **Primeiro alvo** `linux/amd64`
 
 A entrega de origem é uma imagem oficial no Docker Hub, homologada por
 digest, com ficha e metadados candidatos para a fase 1 do Plano 18.
@@ -43,9 +43,12 @@ próprias verificações de produto do Deep Research.
 ## Decisões de execução
 
 - A origem canônica adotada é `p-bean-labs/percival-deep-research`.
-- A primeira release oficial será `3.1.1`: a etapa 1 exigiu alterações
-  no código do servidor MCP, conforme a decisão registrada. Verificar a
-  disponibilidade das tags Git e OCI da versão aplicável antes de criá-las.
+- A primeira release oficial publicada é `3.1.2`. A etapa 1 exigiu
+  alterações no código, e a tag `v3.1.1` foi enviada antes do scan de
+  segredos da imagem reprovar o candidato. Essa ref Git permanece; a
+  imagem correspondente não foi publicada. A versão seguinte excluiu o
+  pacote que continha o achado. Verificar a disponibilidade das tags Git
+  e OCI da versão aplicável antes de criá-las.
 - Começar pela implementação e qualificação local. Push, publicação no
   Docker Hub e atualização do índice externo ficam para a etapa de
   publicação e dependem de autorização para essas ações externas.
@@ -345,43 +348,54 @@ publicação e verificação reais, quando os bloqueios forem resolvidos.
 
 ### 2.3 · Publicar o próprio artefato qualificado
 
-- [ ] Antes da tag autorizada, avaliar os achados da candidata contra o
-  gate de publicação de zero HIGH/CRITICAL em OS e bibliotecas, inclusive
-  sem correção (`ignore-unfixed: false`). Reusar o `trivy.json` de CI
-  quando cobrir esses achados no mesmo build. O CycloneDX de CI é
-  informativo e filtra achados sem correção. Já o verificador do JSON
-  compara apenas IDs com o VEX, em todas as severidades reportadas,
-  sem validar status ou vínculo com a imagem. A presença de HIGH/CRITICAL
-  conhecidos no scan histórico orienta a investigação. Se confirmados
-  na candidata, resolver no código, dependências ou bases conforme a
-  origem do achado e requalificar. O gate definitivo roda no próprio
-  artefato de release.
-- [ ] Com CI verde, registry e secrets prontos, confirmar ausência das
-  tags Git e OCI. Se a consulta falhar, diagnosticar antes de prosseguir.
-  Criar a tag anotada no SHA exato e enviar somente essa ref.
-- [ ] O job `publish` constrói e carrega a imagem `linux/amd64`, confere
-  identidade OCI, executa o smoke e gera manifesto de build, SBOM CycloneDX
-  e relatórios Trivy. Executa o gate de vulnerabilidades e os scans de
-  segredos do repositório e da imagem. Registrar scanner, banco, source
-  SHA e image ID. Se o run omitir a data do banco, registrar a lacuna e
-  preservar eventual scan complementar do mesmo digest como evidência
-  própria.
-- [ ] Após os gates, o workflow envia a mesma imagem que testou. Reconciliar
-  o digest do push com o da tag no registry, registrar também o manifesto
-  de plataforma e verificar a atestação GitHub para o digest e repositório
-  canônicos. Preservar `release-record.json`, `registry-manifest.json`
-  e os demais arquivos do run em `release-evidence-<SHA>`.
-- [ ] O job `verify` usa Engine limpo e `DOCKER_CONFIG` vazio, puxa
-  anonimamente por digest em `linux/amd64`, confere identidade e repete
-  o smoke. Preservar `verify-record.json` em
-  `release-verification-<SHA>`. Para HTTP 429, aplicar o backoff
-  limitado do workflow no mesmo pin. Em erro de acesso ou manifesto
-  ausente, diagnosticar.
-- [ ] Se o push passar e uma etapa posterior falhar, registrar
-  **publicada, homologação pendente** e recuperar a atestação ou a
-  verificação separadamente pelo digest existente. Se os bytes ou o SHA
-  precisarem mudar após o envio da tag, abrir nova versão e preservar as
-  refs publicadas.
+- [x] Antes da tag, o scan local da imagem de remediação com Trivy 0.76.1
+  e achados sem correção não tinha HIGH/CRITICAL. O `trivy.json` da CI
+  de `e7cd6f8` existia, mas o download do artefato exige autenticação e
+  não foi reutilizado. O verificador da CI só compara IDs com o VEX; a
+  ausência de HIGH/CRITICAL veio do scan local da mesma árvore de
+  dependências. Na tag `v3.1.1`, o gate do próprio artefato passou, e o
+  scan de segredos da imagem falhou antes do push. A causa era o JWT
+  público em `langgraph-cli`, não um achado HIGH/CRITICAL. A `3.1.2`
+  remove esse pacote. O preflight local e o job `publish` da `3.1.2`
+  passaram o gate de zero HIGH/CRITICAL com `ignore-unfixed: false`.
+- [x] A CI de `e7cd6f8` estava verde e o registry público, com tags
+  imutáveis e sem tags OCI. A consulta anônima de manifesto devolveu
+  `MANIFEST_UNKNOWN` para `3.1.1`. A tag anotada `v3.1.1` foi enviada
+  somente nessa ref. Depois da falha de segredo, a `3.1.2` foi criada em
+  `b56612170b22d4d41168bb3304be1436685cd49f`; a tag OCI `3.1.2` também
+  estava ausente (`MANIFEST_UNKNOWN`) antes do envio de `v3.1.2`.
+- [x] O job `publish` do run
+  [52854204811](https://github.com/p-bean-labs/percival-deep-research/actions/runs/52854204811)
+  construiu e carregou `linux/amd64`, conferiu a identidade, executou o
+  smoke e passou os gates de vulnerabilidade e de segredo antes do push.
+  O source SHA é `b56612170b22d4d41168bb3304be1436685cd49f`. O scanner e
+  a data do banco desse job não foram lidos: `trivy-version.txt` ficou
+  no artefato não baixado. O scan complementar do mesmo digest, com
+  Trivy 0.76.1 e banco v2 atualizado em 2026-12-30 19:15:57 UTC, não
+  encontrou HIGH/CRITICAL nem segredo. Ele não substitui o relatório do
+  job. O `image_id` do runner também está só no artefato.
+- [x] O push e a confirmação no registry concluíram. A tag `3.1.2` e o
+  manifesto de plataforma são o mesmo digest
+  `sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd`,
+  porque o registry devolve um manifesto v2 único, não um índice. A
+  atestação GitHub cobre esse digest, o repositório canônico e o commit
+  da tag. `release-record.json` e os relatórios do run não foram
+  copiados; a leitura pública do manifesto e o enunciado da atestação
+  estão em
+  [release-evidence](../security/release-evidence-b56612170b22d4d41168bb3304be1436685cd49f/).
+- [x] O job `verify` concluiu `success` em 2026-12-30T22:49:18Z. Pelo
+  workflow pinado, o Engine estava limpo, o `DOCKER_CONFIG` vazio, e o
+  pull anônimo por digest em `linux/amd64` repetiu identidade e smoke.
+  Não houve HTTP 429 nem manifesto ausente. `verify-record.json` está no
+  artefato `18284452829` e não foi baixado. O pull anônimo local do mesmo
+  digest conferiu a identidade OCI e está em
+  [release-verification](../security/release-verification-b56612170b22d4d41168bb3304be1436685cd49f/);
+  esse pull não repetiu o smoke.
+- [x] O push da `3.1.1` não ocorreu, então não há imagem publicada nessa
+  versão. Os bytes precisaram mudar depois da tag, e a `3.1.2` foi aberta
+  sem mover `v3.1.1`. A `3.1.2` não ficou em homologação pendente: o
+  `verify` concluiu. A nota está em
+  [2026-12-30-release-3.1.2.md](../security/2026-12-30-release-3.1.2.md).
 
 ## Etapa 3 — Homologar a origem e entregar a ficha
 

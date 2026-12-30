@@ -1,0 +1,48 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "name": "docker.io/pbeanlabs/percival-deep-research",
+      "digest": {
+        "sha256": "a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
+      }
+    }
+  ],
+  "predicateType": "https://slsa.dev/provenance/v1",
+  "predicate": {
+    "buildDefinition": {
+      "buildType": "https://actions.github.io/buildtypes/workflow/v1",
+      "externalParameters": {
+        "workflow": {
+          "ref": "refs/tags/v3.1.2",
+          "repository": "https://github.com/p-bean-labs/percival-deep-research",
+          "path": ".github/workflows/release.yml"
+        }
+      },
+      "internalParameters": {
+        "github": {
+          "event_name": "push",
+          "repository_id": "1214720072",
+          "repository_owner_id": "281259585",
+          "runner_environment": "github-hosted"
+        }
+      },
+      "resolvedDependencies": [
+        {
+          "uri": "git+https://github.com/p-bean-labs/percival-deep-research@refs/tags/v3.1.2",
+          "digest": {
+            "gitCommit": "b56612170b22d4d41168bb3304be1436685cd49f"
+          }
+        }
+      ]
+    },
+    "runDetails": {
+      "builder": {
+        "id": "https://github.com/p-bean-labs/percival-agentmail-mcp/.github/workflows/publish-mcp-dockerhub.yml@9503c6720b2f5f6873a2bdb056e4b02d94ef2eab"
+      },
+      "metadata": {
+        "invocationId": "https://github.com/p-bean-labs/percival-deep-research/actions/runs/52854204811/attempts/1"
+      }
+    }
+  }
+}
