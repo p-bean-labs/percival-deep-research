@@ -692,27 +692,23 @@ class TestMetricsAnyOperation:
 class TestPatchGptResearcherIdempotent:
     """B16: patch_gpt_researcher.py é idempotente."""
 
-    def test_patch_idempotente(self, tmp_path, monkeypatch):
+    def test_patch_idempotente(self, tmp_path):
         """Re-aplicar patch não deve duplicar `from __future__`."""
-        import shutil
-
-        # Cria cópia temporária do file em tmp_path
-        src_file = (
-            "/home/bill/Projects/percival-deep-research/.venv/lib/python3.12/"
-            "site-packages/gpt_researcher/actions/query_processing.py"
-        )
-        test_file = tmp_path / "query_processing.py"
-        shutil.copy(src_file, test_file)
-
-        # Importar o módulo patch e forçar uso do test_file
         import importlib.util
+        import shutil
+        from pathlib import Path
 
-        spec = importlib.util.spec_from_file_location(
-            "patch_gpt_researcher_test",
-            "/home/bill/Projects/percival-deep-research/scripts/patch_gpt_researcher.py",
-        )
+        # The installed module and the patcher are resolved from this checkout.
+        # A workstation absolute path fails on the CI runner.
+        project = Path(__file__).resolve().parents[1]
+        script = project / "scripts" / "patch_gpt_researcher.py"
+        spec = importlib.util.spec_from_file_location("patch_gpt_researcher_test", script)
+        assert spec is not None and spec.loader is not None
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
+
+        test_file = tmp_path / "query_processing.py"
+        shutil.copy(mod.find_target(), test_file)
 
         # Aplicar patch 3x
         mod.apply_patch(test_file)

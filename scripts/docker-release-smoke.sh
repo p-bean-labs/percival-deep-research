@@ -8,6 +8,8 @@ fi
 image=$1
 version=$2
 test "$(docker image inspect "$image" --format '{{index .Config.Labels "org.opencontainers.image.version"}}')" = "$version"
+# HTTP mode declares EXPOSE 8000. Do not require the image to expose nothing.
+# The probe checks that the running container published no host ports.
 
 # CI runners have Python but do not install the project. Provision only the
 # MCP client used by the fixture; the server image is never rebuilt.

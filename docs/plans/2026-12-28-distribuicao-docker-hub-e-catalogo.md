@@ -232,44 +232,45 @@ publicação e verificação reais, quando os bloqueios forem resolvidos.
 
 ### 2.1 · Preparar o SHA e o caller
 
-- [ ] Verificar a origem canônica adotada no GitHub
-  (`p-bean-labs/percival-deep-research`) e alinhar remote, URLs de
-  distribuição no README e no pacote e labels OCI de origem e
-  documentação. Fechar o SHA de um checkout limpo em `main` depois de
-  alinhar a versão aplicável, conforme as decisões acima, em
-  `pyproject.toml`, `uv.lock`, fallback de
-  `__version__`, README e CHANGELOG. Usar tag Git `vX.Y.Z` e tag OCI
-  `X.Y.Z`.
-- [ ] Tornar a CI existente chamável via `workflow_call`. O caller
-  `Release`, acionado por tag, executa `qualify` com a CI local e chama
-  `p-bean-labs/percival-agentmail-mcp/.github/workflows/publish-mcp-dockerhub.yml@b95c8959c2e638c1d36b7dab0c2a47056a99f6b1`
-  após seu sucesso. Passar `image: percival-deep-research`, encaminhar
-  explicitamente os dois secrets e conceder ao job `contents: read`,
-  `id-token: write` e `attestations: write`. Garantir Python com
-  `tomllib` no job Docker da CI, que lê a versão e roda o helper de
-  reproduzibilidade.
-- [ ] Implementar `scripts/docker-release-smoke.sh IMAGE VERSION`
-  conforme o ensaio sintético direto da etapa 1. Os jobs `publish` e
-  `verify` chamam o script após checkout, sem instalar o projeto.
-  O script deve aceitar tanto a tag local quanto `repo@sha256:…`, usar
-  a imagem recebida sem reconstruí-la e depender somente do ambiente
-  que esses jobs disponibilizam ou do provisionamento explícito da
-  fixture. Conferir `initialize.result.serverInfo.version` com
-  `VERSION` e com o label OCI. O CLI atual chama `run_server()`
-  diretamente e não implementa `--version`. Adaptar a checagem de rede
-  do AgentMail para verificar portas efetivamente publicadas, já que a
-  imagem do Deep Research declara `EXPOSE 8000` para o modo HTTP.
-- [ ] Preservar o manifesto de build existente, compatível com os
-  argumentos do workflow, incluindo as três bases por digest e o hash
-  do lock. Manter a normalização e o check de dois builds limpos na CI.
-  O workflow pinado fornece apenas `VERSION` e `GIT_SHA` e o Dockerfile
-  deixa a normalização de timestamps desativada com `SOURCE_DATE_EPOCH=0`.
-  Registrar essa diferença na ficha. A prova de reproduzibilidade da
-  CI cobre o build normalizado. Os gates, a atestação e o pull anônimo
-  da release cobrem a imagem produzida pelo workflow compartilhado.
-- [ ] Rodar os checks locais aplicáveis e obter a CI de `main` verde no
-  SHA exato do remoto canônico. Reusar o run existente daquele SHA.
-  Corrigir falhas antes de criar a tag.
+- [x] Origem canônica verificada em 2026-12-30: o repositório público
+  `p-bean-labs/percival-deep-research` tem `main` como branch padrão e o
+  remote local é `git@github.com-pblabs:p-bean-labs/percival-deep-research.git`.
+  README, `pyproject.toml` e os labels OCI `source` e `documentation`
+  apontam para essa origem. A versão aplicável é `3.1.1` em
+  `pyproject.toml`, `uv.lock`, fallback de `__version__`, README e
+  CHANGELOG. Tag Git prevista: `v3.1.1`. Tag OCI prevista: `3.1.1`.
+  A tag não é criada nesta etapa.
+- [x] A CI é chamável por `workflow_call`. O caller `Release`, em tag
+  `v*`, executa `qualify` e depois
+  `publish-mcp-dockerhub.yml@b95c8959c2e638c1d36b7dab0c2a47056a99f6b1`,
+  com `image: percival-deep-research`, os dois secrets encaminhados e
+  permissões `contents: read`, `id-token: write` e `attestations: write`.
+  O job Docker usa Python 3.12, que fornece `tomllib`. O run
+  `52788778633` do SHA `3b94b1b` não iniciou o job Docker porque
+  `aquasecurity/trivy-action@0.30.0` não é uma tag. O pin vigente é o
+  commit `6c175e9c4083a92bbca2f9724c8a5e33bc2d97a5` de `v0.30.0`.
+- [x] `scripts/docker-release-smoke.sh IMAGE VERSION` usa a imagem
+  recebida, sem rebuild, e provisiona só o cliente `mcp==1.30.0`.
+  Aceita tag local e `repo@sha256:…`. Confere o label OCI com `VERSION`
+  e o probe confere `serverInfo.version`. Não usa `--version` do CLI.
+  A imagem declara `EXPOSE 8000`; o probe verifica que o contêiner em
+  execução não publicou portas no host.
+- [x] O manifesto existente continua compatível com `--image`,
+  `--source-sha` e `--lock`. As três bases do Dockerfile estão por
+  digest e a CI mantém a comparação de dois builds limpos normalizados.
+  Diferença para a ficha da etapa 3: o workflow pinado passa só
+  `VERSION` e `GIT_SHA`. Com `SOURCE_DATE_EPOCH=0`, o Dockerfile não
+  normaliza timestamps. A prova de reprodutibilidade da CI cobre o
+  build normalizado. Os gates, a atestação e o pull anônimo cobrem a
+  imagem produzida pelo workflow compartilhado. A ficha canônica ainda
+  não existe; este parágrafo é o texto a copiar.
+- [ ] Checks locais desta correção e CI verde no SHA exato do remoto.
+  O run `52788778633` de `3b94b1b` não pode ser reusado: o job de teste
+  falhou e o job Docker não iniciou. A falha de teste compatível com o
+  ambiente da CI é o caminho absoluto `/home/bill/Projects/...` em
+  `test_patch_idempotente`; a suíte local, onde esse caminho existe,
+  passava. Corrigir antes de criar a tag. Não marcar este item sem o
+  run verde do SHA enviado.
 
 ### 2.2 · Preparar o registry e os secrets
 

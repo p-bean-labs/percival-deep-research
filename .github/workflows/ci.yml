@@ -31,7 +31,33 @@ jobs:
         run: |
           uv run --with ruff==0.16.10 ruff check .
           uv run --with ruff==0.16.10 ruff format --check .
-      - run: uv run --no-sync pytest -q
+      - name: Run tests
+        # Failures are also emitted as annotations. Job logs require admin
+        # access on this repository, so the annotation is the visible record.
+        run: |
+          set +e
+          set -o pipefail
+          uv run --no-sync pytest -q --tb=line | tee pytest-out.txt
+          status=${PIPESTATUS[0]}
+          set -e
+          if [ "$status" -ne 0 ]; then
+            python3 - << 'PY'
+            from pathlib import Path
+
+            text = Path("pytest-out.txt").read_text(encoding="utf-8", errors="replace")
+            lines = [
+                line
+                for line in text.splitlines()
+                if line.startswith("FAILED ") or line.startswith("E ")
+            ]
+            for line in lines[:20]:
+                safe = line.replace("%", "%25").replace("\r", "%0D")
+                print(f"::error::{safe}")
+            if not lines:
+                print("::error::pytest failed without a FAILED/E summary line")
+            PY
+            exit "$status"
+          fi
       - name: Coverage threshold is enforced by the canonical command
         # Proves that `pytest -q` fails when the measured coverage drops
         # below the configured floor (fail_under = 70 in pyproject.toml).
@@ -151,7 +177,9 @@ jobs:
         # findings are recorded in docs/security/ (VEX + owner decision);
         # the step fails only on a new HIGH/CRITICAL finding, so a new
         # advisory cannot pass unnoticed.
-        uses: aquasecurity/trivy-action@0.30.0
+        # `0.30.0` is not a tag, so the job could not start. The release tag
+        # is `v0.30.0`; pin that commit so a retag cannot move the scanner.
+        uses: aquasecurity/trivy-action@6c175e9c4083a92bbca2f9724c8a5e33bc2d97a5 # v0.30.0
         with:
           image-ref: percival-deep-research:ci
           format: cyclonedx

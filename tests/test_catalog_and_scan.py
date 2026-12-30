@@ -1,6 +1,7 @@
 """Tests for the catalog metadata rendering and the scan gate."""
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -125,3 +126,32 @@ def test_recorded_vex_covers_every_statement_with_a_decision():
             "every statement needs the owner decision that justifies it"
         )
         assert statement["products"], "every statement must name the affected product"
+
+
+def test_release_caller_matches_the_shared_workflow_contract():
+    ci = (PROJECT_ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    release = (PROJECT_ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
+    smoke = (PROJECT_ROOT / "scripts/docker-release-smoke.sh").read_text(encoding="utf-8")
+    probe = (PROJECT_ROOT / "scripts/docker_direct_pipeline_probe.py").read_text(encoding="utf-8")
+
+    assert "workflow_call:" in ci
+    assert 'python-version: "3.12"' in ci or "python-version: '3.12'" in ci
+    assert "tomllib" in ci
+    assert "aquasecurity/trivy-action@0.30.0" not in ci
+    assert re.search(r"aquasecurity/trivy-action@[0-9a-f]{40}", ci)
+
+    assert "uses: ./.github/workflows/ci.yml" in release
+    assert (
+        "p-bean-labs/percival-agentmail-mcp/.github/workflows/"
+        "publish-mcp-dockerhub.yml@b95c8959c2e638c1d36b7dab0c2a47056a99f6b1"
+    ) in release
+    assert "image: percival-deep-research" in release
+    assert "DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}" in release
+    assert "DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}" in release
+    assert "contents: read" in release
+    assert "id-token: write" in release
+    assert "attestations: write" in release
+
+    assert "--expected-version" in smoke
+    assert "ExposedPorts" not in smoke
+    assert "HostConfig.PortBindings" in probe
