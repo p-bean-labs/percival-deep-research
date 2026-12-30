@@ -40,6 +40,23 @@ próprias verificações de produto do Deep Research.
 [Padrão AgentMail](../../../percival-agentmail-mcp/docs/plans/2026-12-28-distribuicao-docker-hub-e-catalogo.md#padrão-para-os-mcps-oficiais) ·
 [Ficha AgentMail](../../../percival-agentmail-mcp/docs/plans/ficha-agentmail-0.5.1.md)
 
+## Decisões de execução
+
+- A origem canônica adotada é `p-bean-labs/percival-deep-research`.
+- A primeira release oficial será `3.1.0` se a implementação do plano
+  não exigir alterações no código do servidor MCP. Se exigir qualquer
+  correção ou alteração nesse código, será `3.1.1`. Verificar a
+  disponibilidade das tags Git e OCI da versão aplicável antes de criá-las.
+- Começar pela implementação e qualificação local. Push, publicação no
+  Docker Hub e atualização do índice externo ficam para a etapa de
+  publicação e dependem de autorização para essas ações externas.
+- Usar fixtures sintéticas na qualificação. Ensaio com provedor real e
+  credenciais reais depende de solicitação específica de Bill.
+- Manter o gate de publicação de zero HIGH/CRITICAL, inclusive achados
+  sem correção. Se houver achados que não possam ser resolvidos,
+  apresentar os resultados e alternativas a Bill antes de propor mudança
+  no gate.
+
 ## Etapa 1 — Perfil de execução e evidência local
 
 - [ ] **Configuração.** Resolver `INFERENCE_API_KEY_FILE` na carga central.
@@ -132,11 +149,12 @@ próprias verificações de produto do Deep Research.
 
 ### 2.1 · Preparar o SHA e o caller
 
-- [ ] Confirmar a origem canônica proposta no GitHub
+- [ ] Verificar a origem canônica adotada no GitHub
   (`p-bean-labs/percival-deep-research`) e alinhar remote, URLs de
   distribuição no README e no pacote e labels OCI de origem e
   documentação. Fechar o SHA de um checkout limpo em `main` depois de
-  alinhar a versão em `pyproject.toml`, `uv.lock`, fallback de
+  alinhar a versão aplicável, conforme as decisões acima, em
+  `pyproject.toml`, `uv.lock`, fallback de
   `__version__`, README e CHANGELOG. Usar tag Git `vX.Y.Z` e tag OCI
   `X.Y.Z`.
 - [ ] Tornar a CI existente chamável via `workflow_call`. O caller
