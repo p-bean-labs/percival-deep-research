@@ -225,10 +225,20 @@ See [Docker Deployment](#-docker-deployment) for full instructions.
 
 ### Run the Python package directly (development only)
 
+Install into the project environment and run that executable. `uv sync
+--locked` honors the lock, including the temporary exclusion of the
+original `orjson` package:
+
 ```bash
-uv tool install --from . percival-deep-research
-percival-deep-research --help        # verify install
+uv sync --locked --extra dev
+uv run python scripts/patch_gpt_researcher.py
+uv run percival-deep-research
 ```
+
+`uv tool install --from .` resolves dependencies in a separate tool
+environment. That environment does not inherit the project exclusion, so
+it can reinstall the original `orjson` package. Do not use it for a
+runtime that must keep the remediated dependency set.
 
 ---
 

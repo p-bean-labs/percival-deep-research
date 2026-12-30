@@ -10,6 +10,10 @@ versioning follows [SemVer](https://semver.org/).
 
 - Prepare the official Docker release and use the canonical standalone repository.
 - Support secret files and isolated research workers with timeout and cancellation.
+- Replace the unfixed `orjson` distribution with `meteorjson` 3.13.0.
+  `langgraph-sdk` 0.4.16 and `langsmith` 0.18.4 declare that fork directly.
+  `gpt-researcher` 0.16.0 remains pinned and still lists `orjson` in its
+  metadata; resolution excludes that package until upstream drops it.
 
 ## [Unreleased] — 2026-10-09
 
