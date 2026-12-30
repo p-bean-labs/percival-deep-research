@@ -23,7 +23,7 @@ fixture and preserves the Positronic `/app/.env` integration.
 | `security_opt` | `no-new-privileges:true` | Blocks setuid escalation. The image has no setuid binaries left. |
 | `init` | `true` | **The launcher owns the init layer.** The image deliberately embeds no init, so a second supervisor would mask which process answers `SIGTERM`. |
 | `capabilities` | none added | `CAP_DAC_OVERRIDE`/`CAP_NET_BIND_SERVICE` are unnecessary: the server listens on 8000 (>1024) as a non-root user. |
-| `pids_limit` | e.g. `256` | The research pipeline runs one short-lived worker process per call; the limit bounds runaway fan-out. |
+| `pids_limit` | `256` (direct fixture) | The limit includes Linux threads. Reports and resource cache misses also start workers outside the shared research/search limiter. |
 | `tmpfs` | `/tmp:size=64m,mode=1777,noexec,nosuid,nodev` | Scratch space for the worker, not persisted. |
 | `network` | default bridge or an internal network | Outbound access is required **only** to the configured inference endpoint and retriever. See the network policy below. |
 
@@ -42,13 +42,41 @@ loaded without overriding process environment variables. For direct stdio,
 logs go to stderr and reports are returned as text: no `/app/logs` or
 `/app/reports` bind is needed for the synthetic pipeline. Clients may export
 reports themselves. Research sessions, contexts and cache are in process
-memory and expire according to their configured TTL.
+memory and expire according to their configured TTL (one hour by default); a restart discards them.
 
 Do not mount a host package cache (`/var/cache/pacman/pkg`,
 `/var/cache/apt`, a shared pip cache) into the container. The broker
 runtime currently does this; the image no longer needs a package manager
 (`apt` was removed from the runtime stage), so such a mount is a writable
 host path exposed to the process with no consumer.
+
+## Direct sizing evidence for Percival 18
+
+On 2026-12-30, Docker Engine 29.10.1 ran the local image
+`sha256:1839281630106f0deb7dcfeefad45faf2af98e895595beabdc93a69b9950bc45`
+(version 3.0.1, built before this documentation/probe change) using
+`scripts/docker_direct_pipeline_probe.py --measure` and isolated synthetic
+services. The direct profile used a 2 GiB memory limit and 256 task limit;
+Docker swap remained at its default. Three deep researches, two reports and
+two distinct cache-miss resource reads ran concurrently and succeeded. Docker
+stats sampled a peak of 1.150 GiB (its cache-adjusted metric) and 100 tasks,
+including threads; sampling can miss peaks. These limits are evidence for
+this fixture and concurrency, not a universal capacity guarantee. Reports and
+cache misses are not bounded by the shared limiter (default three).
+
+During a second active batch, `docker stop -t 10` returned in 0.351 seconds;
+the container exited with 143 and was not OOM-killed. This is termination by
+SIGTERM, not proof of graceful completion or a shutdown hook. EOF, SIGINT,
+timeout and cancellation remain separate lifecycle qualifications. The image
+is local and is not the release digest.
+
+The Percival broker currently defaults to a 1024 MiB ceiling, below the
+sampled usage in this scenario; a declared resource requirement cannot raise
+that ceiling. Plano 18 must reconcile broker policy and expected concurrency,
+then requalify the actual managed image and transport. The schema has no PID
+limit field; retain that requirement here rather than inventing a YAML field.
+The index draft uses a 10-second grace period as the exercised direct setting,
+while manager lifecycle observations remain unverified.
 
 ## Network policy
 

@@ -13,7 +13,9 @@ import json
 import os
 import subprocess
 import tempfile
+import time
 import uuid
+from datetime import timedelta
 from pathlib import Path
 
 from mcp import ClientSession, StdioServerParameters
@@ -24,13 +26,13 @@ def docker(*args, **kwargs):
     return subprocess.run(["docker", *args], check=True, text=True, **kwargs)
 
 
-async def exercise(command):
+async def exercise(command, container=None):
     async with stdio_client(StdioServerParameters(command="docker", args=command)) as (
         reader,
         writer,
     ):
         async with ClientSession(
-            reader, writer, read_timeout_seconds=__import__("datetime").timedelta(seconds=150)
+            reader, writer, read_timeout_seconds=timedelta(seconds=150)
         ) as client:
             init = await client.initialize()
             tools = {tool.name for tool in (await client.list_tools()).tools}
@@ -50,6 +52,8 @@ async def exercise(command):
             assert not report.isError and "# Fixture report" in report.content[0].text
             resource = await client.read_resource("research://fixture%20research")
             assert "SECURITY WARNING" in resource.contents[0].text
+            if container:
+                await measure(client, container, research_id)
             print(
                 json.dumps(
                     {"version": init.serverInfo.version, "tools": len(tools), "pipeline": "passed"}
@@ -57,9 +61,77 @@ async def exercise(command):
             )
 
 
+async def measure(client, container, research_id):
+    """Sample cgroup memory and task count during concurrent synthetic work."""
+    samples = []
+
+    async def sample():
+        while True:
+            proc = await asyncio.create_subprocess_exec(
+                "docker",
+                "stats",
+                "--no-stream",
+                "--format",
+                "{{json .}}",
+                container,
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.DEVNULL,
+            )
+            output, _ = await proc.communicate()
+            if proc.returncode == 0:
+                samples.append(json.loads(output))
+            await asyncio.sleep(0.1)
+
+    async def batch():
+        return await asyncio.gather(
+            *(client.call_tool("research_deep", {"query": f"load research {i}"}) for i in range(3)),
+            *(
+                client.call_tool("research_write_report", {"research_id": research_id})
+                for _ in range(2)
+            ),
+            *(client.read_resource(f"research://load-resource-{i}") for i in range(2)),
+        )
+
+    monitor = asyncio.create_task(sample())
+    try:
+        results = await batch()
+        assert all(not getattr(result, "isError", False) for result in results), results
+        assert all("Error:" not in result.content[0].text for result in results[:5]), results
+        assert all("SECURITY WARNING" in result.contents[0].text for result in results[5:]), results
+        print(json.dumps({"samples": samples, "concurrent_calls": 7}), flush=True)
+        # Stop during a second batch, after actual workers appear.
+        pending = asyncio.create_task(batch())
+        await asyncio.sleep(1)
+        assert not pending.done(), "work completed before shutdown"
+        start = time.monotonic()
+        proc = await asyncio.create_subprocess_exec("docker", "stop", "-t", "10", container)
+        await proc.wait()
+        elapsed = round(time.monotonic() - start, 3)
+        inspect = await asyncio.create_subprocess_exec(
+            "docker",
+            "inspect",
+            "--format",
+            "{{json .State}}",
+            container,
+            stdout=asyncio.subprocess.PIPE,
+        )
+        state, _ = await inspect.communicate()
+        print(
+            json.dumps(
+                {"stop_seconds": elapsed, "stop_rc": proc.returncode, "state": json.loads(state)}
+            ),
+            flush=True,
+        )
+        await asyncio.gather(pending, return_exceptions=True)
+    finally:
+        monitor.cancel()
+        await asyncio.gather(monitor, return_exceptions=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("image")
+    parser.add_argument("--measure", action="store_true")
     args = parser.parse_args()
     nonce = uuid.uuid4().hex[:12]
     network = "dr-fixture-" + nonce
@@ -92,7 +164,6 @@ def main():
             )
             command = [
                 "run",
-                "--rm",
                 "-i",
                 "--init",
                 "--pull=never",
@@ -110,6 +181,11 @@ def main():
                 "--mount",
                 f"type=bind,src={key},dst=/app/.secrets/inference_api_key,readonly",
             ]
+            container = "dr-measure-" + nonce if args.measure else None
+            if container:
+                command.extend(["--name", container, "--memory", "2g", "--pids-limit", "256"])
+            else:
+                command.append("--rm")
             for env in (
                 "INFERENCE_API_KEY_FILE=/app/.secrets/inference_api_key",
                 "INFERENCE_BASE_URL=http://fixture:8765/v1",
@@ -119,8 +195,14 @@ def main():
                 "MCP_TRANSPORT=stdio",
             ):
                 command.extend(["-e", env])
-            asyncio.run(exercise([*command, args.image]))
+            asyncio.run(exercise([*command, args.image], container))
         finally:
+            if args.measure:
+                subprocess.run(
+                    ["docker", "rm", "-f", "dr-measure-" + nonce],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                )
             subprocess.run(
                 ["docker", "rm", "-f", fixture],
                 stdout=subprocess.DEVNULL,

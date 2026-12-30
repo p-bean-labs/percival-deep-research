@@ -97,7 +97,7 @@ próprias verificações de produto do Deep Research.
   downloads externos de metadados. Um perfil Brave futuro precisa de
   `BRAVE_API_KEY_FILE` e suporte à exigência condicional no gestor e no
   índice.
-- [ ] **Receita.** Stdio com stdin aberto, stdout reservado a JSON-RPC,
+- [x] **Receita.** Stdio com stdin aberto, stdout reservado a JSON-RPC,
   diagnóstico sanitizado em stderr, sem TTY, portas ou healthcheck HTTP.
   Aplicar UID/GID `1000:1000`, um init, raiz somente leitura, tmpfs de
   64 MiB em `/tmp` com `noexec,nosuid,nodev`, `cap_drop: ALL` e
@@ -154,10 +154,13 @@ próprias verificações de produto do Deep Research.
   testes cobrem os backends, falha de relatório e coleta do worker cancelado.
   O probe anterior de timeout, na imagem anterior à validação adicional de
   placeholders, retornou em 2,029 s para limite de 2 s e encerrou por EOF.
-- Permanecem pendentes: medições representativas de memória, processos e
-  parada; SIGTERM e SIGINT; saturação da fila; falhas e recuperação com nova
-  pesquisa no perfil Docker direto. A evidência atual não qualifica limites
-  para o Plano 18 nem encerra a etapa 1. O ensaio de timeout usa rede host e
+- A receita direta e os limites da carga sintética, incluindo parada sob
+  trabalho ativo, estão registrados no [perfil de runtime](../runtime-profile.md#direct-sizing-evidence-for-percival-18).
+  O draft do índice foi corrigido no commit `64d7ca4`. O teto padrão de
+  1 GiB do broker fica abaixo do pico observado e requer reconciliação no
+  Plano 18; a medição não homologa o runtime gerenciado.
+- Permanecem pendentes: SIGINT, saturação da fila, falhas e recuperação com
+  nova pesquisa no perfil Docker direto. Isso não encerra a etapa 1. O ensaio de timeout usa rede host e
   chave sintética literal; repetir no perfil direto para vinculá-lo à receita.
 
 [Configuração](../../config.py) · [Carga do ambiente](../../runtime_env.py) ·
