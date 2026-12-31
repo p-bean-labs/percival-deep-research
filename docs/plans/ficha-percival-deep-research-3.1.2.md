@@ -114,7 +114,16 @@ imagem, e passou os gates de vulnerabilidade HIGH/CRITICAL e de segredos
 antes do push; a data do banco Trivy desse job ficou no artefato não
 baixado. Como prova complementar, Trivy **0.76.1** escaneou o mesmo digest
 com banco v2 atualizado em 2026-12-30 19:15:57 UTC e não achou HIGH/CRITICAL
-nem segredo; é evidência própria, não o relatório do job.
+nem segredo; é evidência própria, não o relatório do job. Um segundo scan
+complementar, Trivy **0.77.0** com banco v2 de 2026-12-31 01:11:15 UTC,
+rodou em 2026-12-31T02:32Z sobre o mesmo digest: 0 achados no gate
+`[HIGH, CRITICAL]`, 0 em pacotes do OS, 0 segredos e 32 achados abaixo do
+gate (7 MEDIUM, 25 LOW), todos já declarados no VEX, que foi reemitido como
+versão 3 com este digest ligado. O relatório bruto está em
+[`docs/security/2026-12-30-published-digest-trivy.json.gz`](../../docs/security/2026-12-30-published-digest-trivy.json.gz)
+e o registro F3 do índice, em
+[`security-scan-b5661217-a5bc2bcb.json`](../../../pblabs-mcp-index/servers/deep-research/security-scan-b5661217-a5bc2bcb.json),
+fixa a disposição de vulnerabilidade para este digest.
 
 Em 2026-12-30, uma fixture Docker-in-Docker descartável com Engine Linux
 29.10.1 `linux/amd64`, armazenamento `overlay2` criado vazio e cliente Docker

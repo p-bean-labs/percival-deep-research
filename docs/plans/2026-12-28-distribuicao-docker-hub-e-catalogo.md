@@ -572,11 +572,22 @@ prova direta no digest publicado; a verificação pelo gestor é do Plano 18.
 
 ## Aceite
 
-- [ ] **Origem entregue.** Digest público vinculado ao SHA, à plataforma,
+- [x] **Origem entregue.** Digest público vinculado ao SHA, à plataforma,
   aos gates e à prova de pesquisa completa no perfil direto com segredo
   por arquivo. Falha e cancelamento encerram o worker e preservam a
   capacidade de atender novas chamadas. O Plano 18 referencia a ficha
   e o draft do índice reflete o artefato e o perfil comprovados.
+  Cada cláusula tem evidência própria: o digest público
+  `sha256:a5bc2bcb…` está ligado ao SHA `b5661217…`, à plataforma
+  `linux/amd64` e aos gates do job `publish` na ficha de origem; a prova
+  de pesquisa completa no perfil direto com o bind do arquivo de segredo,
+  a falha e o cancelamento com coleta do worker e a chamada seguinte
+  iniciando trabalho estão nas evidências sanitizadas; o Plano 18
+  referencia a ficha desde o commit `c7fb2c98` do nanobot; e o draft do
+  índice carrega o digest e o perfil medido desde o commit `d646a78`. A
+  disposição de vulnerabilidade deste digest ficou registrada no F3
+  canônico do índice, com o VEX reemitido como versão 3 e ligado às 32
+  declarações aplicáveis.
 - [ ] **Integração nos planos do Percival.** O Plano 18 comprova registro
   pendente, ativação, desativação e retorno pelo gestor. O Plano 19 prova
   instalação e recuperação do bundle fixado. O Plano 20 prova a entrega

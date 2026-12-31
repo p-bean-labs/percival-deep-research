@@ -2,9 +2,9 @@
   "@context": "https://openvex.dev/ns/v0.2.0",
   "@id": "https://github.com/bill-kopp-ai-dev/percival-deep-research/vex/2026-10-28-deep-research",
   "author": "percival.OS contributors",
-  "timestamp": "2026-12-30T16:05:00Z",
-  "version": 2,
-  "tooling": "percival-deep-research orjson remediation scan (Trivy 0.76.1)",
+  "timestamp": "2026-12-31T02:32:39Z",
+  "version": 3,
+  "tooling": "percival-deep-research published digest scan (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z); the 2026-12-30 remediation image scans ran with Trivy 0.76.1",
   "statements": [
     {
       "vulnerability": {
@@ -22,7 +22,7 @@
         }
       ],
       "status": "under_investigation",
-      "justification": "The pinned gpt-researcher 0.16.0 dependency chain ships authlib 1.7.2. The owner decided on 2026-10-28 to keep the current versions in this remediation round; the upgrade path (authlib >= 1.9.1) is tracked as an open item before publication. The server does not expose Authlib's OAuth/OIDC server surface, but that is a deployment property, not a fixed code path."
+      "justification": "The pinned gpt-researcher 0.16.0 dependency chain ships authlib 1.7.2. The owner decided on 2026-10-28 to keep the current versions in this remediation round; the upgrade path (authlib >= 1.9.1) is tracked as an open item before publication. The server does not expose Authlib's OAuth/OIDC server surface, but that is a deployment property, not a fixed code path. The published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd ships the upgraded authlib 1.9.1, which the same scanner does not report; this record stays bound to the candidate image above."
     },
     {
       "vulnerability": {
@@ -40,7 +40,7 @@
         }
       ],
       "status": "under_investigation",
-      "justification": "Same dependency chain and owner decision as CVE-2026-96760."
+      "justification": "Same dependency chain and owner decision as CVE-2026-96760. The published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd ships the upgraded authlib 1.9.1, which the same scanner does not report; this record stays bound to the candidate image above."
     },
     {
       "vulnerability": {
@@ -58,7 +58,7 @@
         }
       ],
       "status": "under_investigation",
-      "justification": "Same dependency chain and owner decision as CVE-2026-96760."
+      "justification": "Same dependency chain and owner decision as CVE-2026-96760. The published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd ships the upgraded authlib 1.9.1, which the same scanner does not report; this record stays bound to the candidate image above."
     },
     {
       "vulnerability": {
@@ -76,7 +76,7 @@
         }
       ],
       "status": "under_investigation",
-      "justification": "Same dependency chain and owner decision as CVE-2026-96760."
+      "justification": "Same dependency chain and owner decision as CVE-2026-96760. The published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd ships the upgraded authlib 1.9.1, which the same scanner does not report; this record stays bound to the candidate image above."
     },
     {
       "vulnerability": {
@@ -94,7 +94,7 @@
         }
       ],
       "status": "under_investigation",
-      "justification": "Same dependency chain and owner decision as CVE-2026-96760."
+      "justification": "Same dependency chain and owner decision as CVE-2026-96760. The published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd ships the upgraded authlib 1.9.1, which the same scanner does not report; this record stays bound to the candidate image above."
     },
     {
       "vulnerability": {
@@ -112,7 +112,7 @@
         }
       ],
       "status": "under_investigation",
-      "justification": "Same dependency chain and owner decision as CVE-2026-96760."
+      "justification": "Same dependency chain and owner decision as CVE-2026-96760. The published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd ships the upgraded authlib 1.9.1, which the same scanner does not report; this record stays bound to the candidate image above."
     },
     {
       "vulnerability": {
@@ -130,7 +130,7 @@
         }
       ],
       "status": "under_investigation",
-      "justification": "Same dependency chain and owner decision as CVE-2026-96760."
+      "justification": "Same dependency chain and owner decision as CVE-2026-96760. The published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd ships the upgraded authlib 1.9.1, which the same scanner does not report; this record stays bound to the candidate image above."
     },
     {
       "vulnerability": {
@@ -148,7 +148,7 @@
         }
       ],
       "status": "under_investigation",
-      "justification": "Same dependency chain and owner decision as CVE-2026-96760."
+      "justification": "Same dependency chain and owner decision as CVE-2026-96760. The published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd ships the upgraded authlib 1.9.1, which the same scanner does not report; this record stays bound to the candidate image above."
     },
     {
       "vulnerability": {
@@ -166,7 +166,7 @@
         }
       ],
       "status": "under_investigation",
-      "justification": "The pinned gpt-researcher 0.16.0 dependency chain ships dnspython 2.8.0; the owner decided on 2026-10-28 to keep the current versions in this remediation round. The upgrade path (dnspython >= 2.9.0) is tracked as an open item before publication."
+      "justification": "The pinned gpt-researcher 0.16.0 dependency chain ships dnspython 2.8.0; the owner decided on 2026-10-28 to keep the current versions in this remediation round. The upgrade path (dnspython >= 2.9.0) is tracked as an open item before publication. The published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd ships the upgraded dnspython 2.9.2, which the same scanner does not report; this record stays bound to the candidate image above."
     },
     {
       "vulnerability": {
@@ -184,7 +184,7 @@
         }
       ],
       "status": "under_investigation",
-      "justification": "The pinned gpt-researcher 0.16.0 dependency chain ships litellm 1.93.2; the owner decided on 2026-10-28 to keep the current versions in this remediation round. This server uses LiteLLM as a client library for an OpenAI-compatible endpoint and never runs the LiteLLM proxy/admin surface, but the upgrade path (litellm >= 1.104.0-rc.2) is tracked as an open item before publication."
+      "justification": "The pinned gpt-researcher 0.16.0 dependency chain ships litellm 1.93.2; the owner decided on 2026-10-28 to keep the current versions in this remediation round. This server uses LiteLLM as a client library for an OpenAI-compatible endpoint and never runs the LiteLLM proxy/admin surface, but the upgrade path (litellm >= 1.104.0-rc.2) is tracked as an open item before publication. The published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd ships the upgraded litellm 1.106.6, which the same scanner does not report; this record stays bound to the candidate image above."
     },
     {
       "vulnerability": {
@@ -202,7 +202,7 @@
         }
       ],
       "status": "under_investigation",
-      "justification": "Same dependency chain and owner decision as CVE-2026-114612."
+      "justification": "Same dependency chain and owner decision as CVE-2026-114612. The published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd ships the upgraded litellm 1.106.6, which the same scanner does not report; this record stays bound to the candidate image above."
     },
     {
       "vulnerability": {
@@ -215,12 +215,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -233,12 +236,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -251,12 +257,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -269,12 +278,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -287,12 +299,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -305,12 +320,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -323,12 +341,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -341,12 +362,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -359,12 +383,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -377,12 +404,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -395,12 +425,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -413,12 +446,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -431,12 +467,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -449,12 +488,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -467,12 +509,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -485,12 +530,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -503,12 +551,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -521,12 +572,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -539,12 +593,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -557,12 +614,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -575,12 +635,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -593,12 +656,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -611,12 +677,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -629,12 +698,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -647,12 +719,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -665,12 +740,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -683,12 +761,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -701,12 +782,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -719,12 +803,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -737,12 +824,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL."
+      "justification": "Observed on the 2026-12-30 remediation image in filelock 4.2.1. The scanner reports a fix, but the existing filelock==4.2.1 override predates this change and conflicts with unstructured and litellm constraints below 4. This record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. The finding is not HIGH or CRITICAL. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -755,12 +845,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in opentelemetry-api 1.45.1; the scanner reports a fix in 1.45.2. Not upgraded in the orjson remediation. MEDIUM only; this record does not accept the finding or waive the gate."
+      "justification": "Observed on the 2026-12-30 remediation image in opentelemetry-api 1.45.1; the scanner reports a fix in 1.45.2. Not upgraded in the orjson remediation. MEDIUM only; this record does not accept the finding or waive the gate. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     },
     {
       "vulnerability": {
@@ -773,12 +866,15 @@
           "subcomponents": [
             {
               "@id": "pkg:oci/percival-deep-research@sha256:624b16449a327fef2902579258b6a8aa2b5f6960e995ed4b59a990ab016403ef"
+            },
+            {
+              "@id": "pkg:oci/percival-deep-research@sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd"
             }
           ]
         }
       ],
       "status": "under_investigation",
-      "justification": "Observed on the 2026-12-30 remediation image in pillow 13.0.0. The scanner reports no fixed version. MEDIUM only; this record does not accept the finding or waive the zero HIGH/CRITICAL publication gate."
+      "justification": "Observed on the 2026-12-30 remediation image in pillow 13.0.0. The scanner reports no fixed version. MEDIUM only; this record does not accept the finding or waive the zero HIGH/CRITICAL publication gate. Also observed on the published 3.1.2 digest sha256:a5bc2bcbb1f8da32d16322d65a0f5541dd6a46672bd002aa0eed1b4c46af99cd (Trivy 0.77.0, vulnerability database v2 updated 2026-12-31T01:11:15Z), which reports this finding below the HIGH/CRITICAL gate; the recorded disposition applies unchanged."
     }
   ]
 }
