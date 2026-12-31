@@ -137,5 +137,10 @@ administrador — e a lacuna está registrada em
 
 A verificação pelo gestor, o lifecycle gerenciado, o broker, a instalação
 pelo Plano 19 e a promoção na loja pertencem a outros ciclos. O draft do
-índice ainda precisa ser reconciliado com esta ficha, e a promoção na loja
-continua fora do escopo deste plano.
+índice foi reconciliado com esta ficha em 2026-12-30 — ver o
+[`pblabs.app.yaml`](../../../pblabs-mcp-index/servers/deep-research/pblabs.app.yaml),
+o [`server.json`](../../../pblabs-mcp-index/servers/deep-research/server.json)
+e a [ficha curta](../../../pblabs-mcp-index/servers/deep-research/README.md)
+— sem promoção: o manifesto segue `manifest-approved`, fora do catálogo, e
+as observações de lifecycle registradas são da prova direta, não do gestor.
+A promoção na loja continua fora do escopo deste plano.

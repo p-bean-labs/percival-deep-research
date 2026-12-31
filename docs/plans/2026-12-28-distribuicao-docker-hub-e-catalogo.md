@@ -1,6 +1,6 @@
 # Deep Research — Qualificar a imagem oficial e integrar ao Percival
 
-**Data** 2026-12-28 · **Revisão** 2026-12-30 · **Estado** etapa 3 homologada · **Primeiro alvo** `linux/amd64`
+**Data** 2026-12-28 · **Revisão** 2026-12-30 · **Estado** etapa 4 reconciliada · **Primeiro alvo** `linux/amd64`
 
 A entrega de origem é uma imagem oficial no Docker Hub, homologada por
 digest, com ficha e metadados candidatos para a fase 1 do Plano 18.
@@ -460,11 +460,19 @@ HIGH/CRITICAL nem segredo e é evidência própria.
 
 ## Etapa 4 — Reconciliar os metadados candidatos
 
-- [ ] Confirmar o remote do `pblabs-mcp-index` antes de escrever no
+- [x] Confirmar o remote do `pblabs-mcp-index` antes de escrever no
   checkout autorizado. Criar `server.json` pelo schema pinado
   `2025-12-11` com origem canônica e um pacote OCI stdio em
   `repo@sha256:…`, usando o digest homologado.
-- [ ] Alinhar nome, versão, plataforma e perfil com `pblabs.app.yaml`
+  O remote é `git@github.com:bill-kopp-ai-dev/pblabs-mcp-index.git`, do
+  dono `bill-kopp-ai-dev`; o checkout local estava limpo e três commits à
+  frente do `origin/main`, e nada foi enviado ao remoto. O
+  `servers/deep-research/server.json` foi criado pelo schema pinado
+  `2025-12-11` (SHA-256 `3fba0959…`), com a origem canônica
+  `https://github.com/p-bean-labs/percival-deep-research` e um pacote OCI
+  stdio em `docker.io/pbeanlabs/percival-deep-research@sha256:a5bc2bcb…`,
+  o digest homologado na etapa 3.
+- [x] Alinhar nome, versão, plataforma e perfil com `pblabs.app.yaml`
   0.2. Manter `INFERENCE_API_KEY` em `required_secrets`. No
   `server.json`, declarar o literal como secreto opcional e
   `INFERENCE_API_KEY_FILE` como `filepath` obrigatório e não secreto,
@@ -480,11 +488,39 @@ HIGH/CRITICAL nem segredo e é evidência própria.
   com a receita. Registrar a prova direta na ficha e deixar
   `lifecycle.observed` como não verificado pelo gestor até a prova do
   Plano 18, revisando as observações do draft atual.
-- [ ] Vincular a ficha e a receita em `servers/deep-research/README.md`,
+  O draft passou a `3.1.2`, com nome MCP e plataforma inalterados.
+  `INFERENCE_API_KEY` continua em `required_secrets`; no `server.json` o
+  literal é segredo opcional sem valor e `INFERENCE_API_KEY_FILE` é
+  `filepath` obrigatório e não secreto, também sem valor. O mount
+  individual `/app/.secrets/inference_api_key` segue `secret`,
+  `read-only`, `installation-configured`, sem caminho de host, e o basename
+  casa com o literal minusculizado que o resolver usa no pareamento.
+  `INFERENCE_BASE_URL`, `INFERENCE_LLM` e `RETRIEVER` foram declarados
+  porque o gestor recusa variáveis ausentes; os defaults efetivos
+  `openai:gpt-4o-mini` e `duckduckgo` estão explícitos, `INFERENCE_BASE_URL`
+  ficou sem default porque o produto não tem um, e a validação de endpoint
+  e modelo está descrita no README do draft, sem valor de instalação.
+  Os mounts de dados saíram: `writable_data` é `false` e só o mount de
+  segredo permanece, como a receita mostrou; `needs_network` segue `true`
+  e o prazo de parada, 10 s, vem do `docker stop -t 10` da receita.
+  `lifecycle.observed` foi revisado com a prova direta do digest
+  publicado — `mcp-initialize`, EOF 0, SIGTERM 143, hook não verificado e
+  SIGINT que não encerra — e o cabeçalho do draft registra que o gestor
+  ainda não verificou esse bloco, cuja prova gerenciada é do Plano 18.
+- [x] Vincular a ficha e a receita em `servers/deep-research/README.md`,
   com efeitos das ferramentas, configuração, atualização e retorno.
   Manter `manifest-approved`, sem `approved_release` e fora de
   `catalog.yaml`. Preservar os metadados independentes do Toolkit.
-- [ ] Validar `server.json` diretamente contra o schema versionado no
+  O `servers/deep-research/README.md` vincula a ficha de origem e a receita
+  da etapa 1, e descreve os efeitos das cinco ferramentas, a configuração
+  pelo arquivo de segredo e pelos parâmetros não secretos, o perfil de
+  execução, a atualização pelo digest do `server.json` e o retorno: primeira
+  imagem publicada neste repositório do Hub, sem digest anterior
+  homologado, com a reversão do bundle no Plano 19. O manifesto segue
+  `manifest-approved`, sem `approved_release` e fora de `catalog.yaml`; os
+  metadados do Toolkit em `docker/README.md` são independentes e não foram
+  alterados.
+- [x] Validar `server.json` diretamente contra o schema versionado no
   índice, conferir a coerência com o draft YAML, executar
   `catalog.py --check` e os testes aplicáveis do índice. O gerador cruza
   metadados de entradas promovidas e o loader do gestor também exige
@@ -493,6 +529,41 @@ HIGH/CRITICAL nem segredo e é evidência própria.
   precisa tratar no gerador a mesma divergência do AgentMail entre
   `required_secrets` e literais secretos opcionais associados a
   referências obrigatórias.
+  O `server.json` passou no `Draft7Validator` contra o schema versionado
+  no índice (SHA-256 `3fba0959…`), sem erros, e o draft passou no schema
+  0.2. `python scripts/catalog.py --check` respondeu `catalog valid: 0
+  entries` e `uv run python -m pytest -q` passou 13 testes: a linha de base
+  dos mounts do Deep Research, que ainda esperava `/app/reports`, foi
+  corrigida, e dois testes novos cobrem o pin do digest sem valor de
+  segredo e o pareamento `required_secrets`, literal, `*_FILE` e mount que
+  o resolver exige. Uma simulação fora do repositório, com um manifesto
+  sintético em `approved`, carregou o draft pelo `load_catalog_snapshot` do
+  gestor: o loader emparelhou `INFERENCE_API_KEY` com o `*_FILE`
+  obrigatório e com o mount `read-only`, e o `resolve_app_profile`
+  resolveu `bridge`, o `INFERENCE_API_KEY_FILE` injetado e o bind de
+  leitura; a chave por variável e uma variável não declarada foram
+  recusadas. A promoção continua fora deste ciclo: o gerador ainda exige
+  igualdade entre `required_secrets` e literais secretos obrigatórios, e
+  precisaria do mesmo tratamento que o AgentMail já exige — literal
+  opcional associado a uma referência obrigatória.
+
+### Resultado da etapa 4 — 2026-12-30
+
+O draft do índice passou a descrever o artefato e o perfil comprovados na
+etapa 3: `servers/deep-research/pblabs.app.yaml` na versão `3.1.2`, com o
+mount do arquivo de segredo como única montagem, `writable_data: false`,
+`needs_network: true` e o prazo de parada de 10 s da receita;
+`servers/deep-research/server.json` com o schema pinado `2025-12-11`, a
+origem canônica, o pacote OCI stdio no digest publicado e as cinco
+declarações de ambiente, sem valor de segredo; e
+`servers/deep-research/README.md` com a ficha, a receita, os efeitos das
+ferramentas, a configuração, a atualização e o retorno.
+
+O pareamento exigido pelo resolver do gestor está conferido por teste e
+por simulação do `load_catalog_snapshot` e do `resolve_app_profile`, sem
+promoção: o manifesto segue `manifest-approved`, fora de `catalog.yaml`, e
+o catálogo continua vazio. As observações de lifecycle registradas são da
+prova direta no digest publicado; a verificação pelo gestor é do Plano 18.
 
 [Entrada Deep Research](../../../pblabs-mcp-index/servers/deep-research/pblabs.app.yaml) ·
 [Gerador do índice](../../../pblabs-mcp-index/scripts/catalog.py) ·
