@@ -464,9 +464,11 @@ HIGH/CRITICAL nem segredo e é evidência própria.
   checkout autorizado. Criar `server.json` pelo schema pinado
   `2025-12-11` com origem canônica e um pacote OCI stdio em
   `repo@sha256:…`, usando o digest homologado.
-  O remote é `git@github.com:bill-kopp-ai-dev/pblabs-mcp-index.git`, do
-  dono `bill-kopp-ai-dev`; o checkout local estava limpo e três commits à
-  frente do `origin/main`, e nada foi enviado ao remoto. O
+  O remote era `git@github.com:bill-kopp-ai-dev/pblabs-mcp-index.git`; o
+  repositório foi transferido para `p-bean-labs` no curso da etapa, e o
+  remote local passou a apontar para
+  `git@github.com-pblabs:p-bean-labs/pblabs-mcp-index.git`. O checkout
+  estava limpo e três commits à frente do `origin/main` na reconciliação. O
   `servers/deep-research/server.json` foi criado pelo schema pinado
   `2025-12-11` (SHA-256 `3fba0959…`), com a origem canônica
   `https://github.com/p-bean-labs/percival-deep-research` e um pacote OCI
